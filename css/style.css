@@ -312,6 +312,7 @@ p { margin: 0 0 1em; }
     box-shadow: 0 0 0 2px var(--pink), 0 16px 32px -12px rgba(237, 21, 102, .45);
   }
   .hero-portrait img { transform: scale(1.5); transform-origin: 50% 32%; }
+  .hero .hero-name { text-align: center; }
 }
 
 
