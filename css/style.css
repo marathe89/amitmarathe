@@ -685,3 +685,7 @@ a.project:hover { text-decoration: none; border-color: var(--pink); transform: t
 }
 .desktop-strip a span { color: var(--pink); margin-left: 4px; }
 .desktop-strip a:hover { text-decoration: underline; }
+
+/* Impact ledger, promoted to sit directly under the hero */
+.ledger-section { padding: 0 0 clamp(48px, 6vw, 80px); }
+.ledger-section .ledger { margin: 0; }
