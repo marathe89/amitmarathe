@@ -187,13 +187,13 @@ p { margin: 0 0 1em; }
 .hero-tagline strong { color: var(--ink); font-weight: 800; }
 .hero-portrait {
   position: relative;
-  border-radius: 28px;
+  border-radius: 50%;
   overflow: hidden;
   background: #000;
   aspect-ratio: 1;
   box-shadow: 0 30px 60px -20px rgba(237, 21, 102, .35);
 }
-.hero-portrait img { width: 100%; height: 100%; object-fit: cover; }
+.hero-portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
 
 /* Live AI products in the hero */
 .live-products { margin-top: 36px; }
@@ -301,8 +301,16 @@ p { margin: 0 0 1em; }
 }
 
 @media (max-width: 860px) {
-  .hero .container { grid-template-columns: 1fr; gap: 36px; }
-  .hero-portrait { max-width: 420px; }
+  .hero .container { grid-template-columns: 1fr; gap: 0; }
+  .hero-portrait {
+    order: -1;
+    width: 168px;
+    max-width: none;
+    margin-bottom: 24px;
+    border: 4px solid #fff;
+    box-shadow: 0 0 0 2px var(--pink), 0 16px 32px -12px rgba(237, 21, 102, .45);
+  }
+  .hero-portrait img { transform: scale(1.5); transform-origin: 50% 32%; }
 }
 
 
