@@ -313,6 +313,9 @@ p { margin: 0 0 1em; }
   }
   .hero-portrait img { transform: scale(1.5); transform-origin: 50% 32%; }
   .hero .hero-name { text-align: center; }
+  .hero .hero-creds { text-align: center; font-size: clamp(.8rem, 3.7vw, .95rem); }
+  .hero-creds span { display: block; }
+  .hero-creds .creds-sep { display: none; }
 }
 
 
