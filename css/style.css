@@ -661,3 +661,19 @@ a.project:hover { text-decoration: none; border-color: var(--pink); transform: t
 .hero .hero-tagline { color: #5b5b5b; font-weight: 600; font-size: clamp(1.3rem, 2.2vw, 1.65rem); line-height: 1.4; max-width: 30ch; margin: 0; text-wrap: balance; }
 .hero .btn-row { margin-top: clamp(28px, 3vw, 36px); }
 .hero .live-products { margin-top: clamp(32px, 4vw, 44px); }
+
+/* Top strip pointing mobile visitors to the full desktop site */
+.desktop-strip {
+  background: var(--ink);
+  text-align: center;
+  padding: 9px 16px;
+}
+.desktop-strip a {
+  color: #fff;
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: .8rem;
+  line-height: 1.4;
+}
+.desktop-strip a span { color: var(--pink); margin-left: 4px; }
+.desktop-strip a:hover { text-decoration: underline; }
