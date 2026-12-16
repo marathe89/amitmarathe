@@ -1,0 +1,873 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compliance document workflow: controls concept · Amit Marathe</title>
+<meta name="description" content="Interactive concept for a compliance document workflow that shows maker-checker, entitlements, audit trail, step-up authentication, and clear disclosures and accessibility.">
+<link rel="icon" type="image/png" href="/assets/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#111318;--ink-2:#3a3d45;--muted:#5f636d;--line:#dfe2e8;--bg:#fff;--bg-alt:#f4f6f9;
+  --blue:#1f5fd6;--blue-soft:#e8f0ff;--pink:#ed1566;
+  --ok:#23703f;--ok-soft:#e5f4ea;--warn:#8a5a00;--warn-soft:#fff3d6;--bad:#b3261e;--bad-soft:#fde8e7;
+  --c1:#2a6f75;--c2:#b4472f;--c3:#3a7550;--c4:#8a5f12;--c5:#5b4591;
+  --r:14px;--shadow:0 1px 2px rgba(17,19,24,.05),0 8px 24px rgba(17,19,24,.07);
+  --head:"Montserrat",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font-family:var(--body);font-size:16px;line-height:1.55;color:var(--ink-2);background:var(--bg-alt);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--head);color:var(--ink);line-height:1.2;margin:0 0 .4em;letter-spacing:-.01em}
+p{margin:0 0 .8em}
+a{color:var(--blue)}
+button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:6px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:#fff;padding:10px 14px;border-radius:8px;z-index:100}
+.skip:focus{top:12px}
+.wrap{width:min(1240px,100% - 32px);margin-inline:auto}
+
+/* top bar */
+.topbar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.topbar .wrap{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap;padding:8px 0}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--head);font-weight:800;color:var(--ink);font-size:1.05rem}
+.brand-mark{width:32px;height:32px;border-radius:8px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:.8rem}
+.concept{font-size:.78rem;font-weight:600;color:var(--warn);background:var(--warn-soft);border-radius:999px;padding:3px 10px}
+.who{margin-left:auto;display:flex;align-items:center;gap:10px}
+.who label{font-size:.85rem;color:var(--muted);font-weight:600}
+.who select{min-height:40px;border:1px solid #b9bec8;border-radius:10px;padding:6px 34px 6px 12px;background:#fff;font-weight:600}
+
+/* intro */
+.intro{padding:20px 0 4px}
+.intro h1{font-size:clamp(1.6rem,3.4vw,2.3rem);font-weight:800}
+.intro .lede{max-width:780px;font-size:1.02rem}
+.fiction{font-size:.85rem;color:var(--muted)}
+.legend{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:18px 0 10px;padding:0;list-style:none}
+.legend li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;gap:10px;align-items:flex-start}
+.legend strong{display:block;color:var(--ink);font-size:.9rem;line-height:1.3}
+.legend span.d{display:block;font-size:.8rem;color:var(--muted);line-height:1.4;margin-top:2px}
+.dot{flex:none;width:26px;height:26px;border-radius:50%;color:#fff;font-weight:700;font-size:.8rem;display:grid;place-items:center}
+.k1{background:var(--c1)}.k2{background:var(--c2)}.k3{background:var(--c3)}.k4{background:var(--c4)}.k5{background:var(--c5)}
+.tools{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin:6px 0 0}
+.toggle{display:flex;align-items:center;gap:8px;font-size:.9rem;font-weight:600}
+.toggle input{width:20px;height:20px;accent-color:var(--blue)}
+
+/* scenarios */
+.try{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin:16px 0 0}
+.try h2{font-size:1rem;margin:0 0 8px}
+.try ol{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.try button{border:1px solid #c7ccd6;background:var(--bg-alt);border-radius:999px;padding:7px 14px;font-size:.86rem;cursor:pointer;min-height:36px;text-align:left}
+.try button:hover{border-color:var(--blue);background:var(--blue-soft)}
+
+/* pins */
+.p1{background:var(--c1)}.p2{background:var(--c2)}.p3{background:var(--c3)}.p4{background:var(--c4)}.p5{background:var(--c5)}
+
+/* access card */
+.access{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;margin:16px 0;font-size:.9rem}
+.access .avatar{width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.85rem}
+.access .me{display:flex;gap:10px;align-items:center}
+.access .me strong{display:block;color:var(--ink)}
+.access dl{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0}
+.access dt{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+.access dd{margin:0;color:var(--ink);font-weight:600}
+.access .actions{margin-left:auto}
+
+/* layout */
+.work{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start;margin-top:20px}
+.work .col{display:grid;gap:16px;min-width:0}
+.work .col .access{margin:0}
+/* fixed-height panels on every screen size: the detail scrolls inside itself, its title stays visible */
+#detail{scroll-margin-top:var(--tb,80px);position:sticky;top:80px;max-height:calc(100vh - 96px);max-height:calc(100dvh - 96px);overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+#detail .dhead{position:sticky;top:0;z-index:2;background:#fff;border-radius:var(--r) var(--r) 0 0}
+/* list-and-detail: the left side (documents, audit log) scrolls; the detail panel stays anchored beside it */
+.work>.audit{margin:0 0 24px}
+@media (min-width:961px){
+  .work{grid-template-areas:"col detail" "audit detail";grid-template-rows:auto 1fr}
+  .work .col{grid-area:col}
+  #detail{grid-area:detail;align-self:start}
+  .work>.audit{grid-area:audit;align-self:start}
+}
+@media (max-width:960px){
+  #detail{top:var(--tb,80px);max-height:calc(100dvh - var(--tb,80px) - 16px)}
+}
+.try{margin:20px 0 0;padding:0}
+.try summary{list-style:none;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;cursor:pointer;border-radius:var(--r);min-height:48px}
+.try summary::-webkit-details-marker{display:none}
+.try summary::before{content:"";width:9px;height:9px;border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(-45deg);transition:transform .15s;flex:none;margin-right:2px}
+.try[open] summary::before{transform:rotate(45deg)}
+.try summary h2{margin:0}
+.try .try-hint{font-size:.85rem;color:var(--muted)}
+.try summary:hover{background:var(--bg-alt)}
+.try ol{padding:0 16px 14px!important}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.panel-h{display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.panel-h h2{font-size:1.05rem;margin:0}
+.panel-b{padding:16px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:8px 16px;border-radius:10px;border:1px solid transparent;font-weight:600;cursor:pointer;font-size:.92rem}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-primary:hover{background:#174cb0}
+.btn-ghost{background:#fff;border-color:#b9bec8;color:var(--ink)}
+.btn-ghost:hover{background:var(--bg-alt)}
+.btn-danger{background:#fff;border-color:var(--bad);color:var(--bad)}
+.btn-danger:hover{background:var(--bad-soft)}
+.btn[aria-disabled="true"]{background:#eceef2;color:#6b707b;border-color:#d5d9e0;cursor:not-allowed}
+.btn-link{background:none;border:0;color:var(--blue);font-weight:600;cursor:pointer;padding:4px 0;text-decoration:underline;min-height:32px}
+
+/* queue */
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th{text-align:left;font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700;padding:10px 12px;border-bottom:1px solid var(--line);background:#fafbfc}
+td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+tr.sel td{background:var(--blue-soft)}
+.rowbtn{background:none;border:0;padding:0;text-align:left;cursor:pointer;font-weight:600;color:var(--ink);font-size:.92rem;line-height:1.35}
+.rowbtn:hover{color:var(--blue);text-decoration:underline}
+.sub{display:block;color:var(--muted);font-size:.8rem;font-weight:400}
+.chip{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:700;white-space:nowrap}
+.s-draft{background:#eceef2;color:#3a3d45}
+.s-review{background:var(--blue-soft);color:#1a4fb3}
+.s-changes{background:var(--warn-soft);color:var(--warn)}
+.s-approved{background:var(--ok-soft);color:var(--ok)}
+.s-withdrawn{background:var(--bad-soft);color:var(--bad)}
+.risk{font-weight:600;font-size:.85rem}
+.risk-3{color:var(--bad)}.risk-2{color:var(--warn)}.risk-1{color:var(--ok)}
+.acc{font-size:.8rem;font-weight:600}
+.acc-yes{color:var(--ok)}.acc-no{color:var(--muted)}
+
+/* detail */
+.dhead h2{font-size:1.2rem;margin:0}
+.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;margin:12px 0 0;font-size:.88rem}
+.meta dt{color:var(--muted);font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.meta dd{margin:0;color:var(--ink);font-weight:500}
+.steps{display:flex;list-style:none;margin:18px 0 6px;padding:0;gap:4px;counter-reset:s}
+.steps li{flex:1;position:relative;font-size:.74rem;font-weight:600;color:var(--muted);padding-top:30px;text-align:center;line-height:1.25}
+.steps li::before{content:counter(s);counter-increment:s;position:absolute;top:0;left:50%;transform:translateX(-50%);width:24px;height:24px;border-radius:50%;background:#e3e6ec;color:#4a4f5a;display:grid;place-items:center;font-size:.75rem;z-index:1}
+.steps li::after{content:"";position:absolute;top:11px;left:calc(-50% + 14px);right:calc(50% + 14px);height:2px;background:#dfe2e8}
+.steps li:first-child::after{display:none}
+.steps li.done{color:var(--ok)}
+.steps li.done::before{content:"✓";background:var(--ok);color:#fff}
+.steps li.now{color:#1a4fb3}
+.steps li.now::before{background:var(--blue);color:#fff}
+.sect{margin-top:18px}
+.sect h3{font-size:.95rem;display:flex;align-items:center;gap:2px;margin-bottom:8px}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.checks li{display:flex;gap:8px;font-size:.88rem;align-items:flex-start}
+.ic{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:.72rem;font-weight:800;color:#fff;margin-top:1px}
+.ic-ok{background:var(--ok)}.ic-flag{background:var(--warn)}.ic-man{background:#6b707b}
+.ai-note{font-size:.8rem;color:var(--muted);margin-top:6px}
+.hist summary{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:10px;cursor:pointer;min-height:40px;border-radius:8px;padding:2px 4px;margin:0 -4px}
+.hist summary::-webkit-details-marker{display:none}
+.hist summary::before{content:"";width:8px;height:8px;border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(-45deg);transition:transform .15s;flex:none}
+.hist[open] summary::before{transform:rotate(45deg)}
+.hist summary:hover{background:var(--bg-alt)}
+.hist summary h3{margin:0}
+.hcount{font-size:.78rem;color:var(--muted);font-weight:600;background:var(--bg-alt);border:1px solid var(--line);border-radius:999px;padding:1px 9px}
+.hnext{flex-basis:100%;margin:0 0 0 18px;padding-left:16px;text-indent:-16px;font-size:.86rem;font-weight:700;color:#1a4fb3}
+.hist[open] .hnext{display:none}
+.hist[open] .timeline{margin-top:8px}
+.timeline{list-style:none;margin:0;padding:0;border-left:2px solid var(--line);margin-left:9px}
+.timeline li{position:relative;padding:0 0 12px 18px;font-size:.86rem}
+.timeline li::before{content:"";position:absolute;left:-7px;top:5px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid #8a909c}
+.timeline li.next::before{border-color:var(--blue);background:var(--blue)}
+.timeline .t{display:block;color:var(--muted);font-size:.76rem}
+.timeline strong{color:var(--ink)}
+.timeline li.next{color:#1a4fb3}
+.actionbar{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.why{margin-top:10px;border-radius:10px;padding:12px 14px;background:#f6f1ea;border-left:4px solid var(--c2);font-size:.88rem}
+.why.sod{border-left-color:var(--c1);background:#eaf3f3}
+.why strong{color:var(--ink)}
+.why p{margin:0 0 4px}
+.why p:last-child{margin:0}
+.note{font-size:.82rem;color:var(--muted);margin-top:8px}
+.empty{color:var(--muted);font-size:.92rem;padding:24px 16px;text-align:center}
+
+/* audit */
+.audit{margin:16px 0 40px}
+.audit .append{font-size:.84rem;color:var(--muted)}
+.audit-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-left:auto}
+.audit-tools select{min-height:38px;border:1px solid #b9bec8;border-radius:10px;padding:4px 10px;background:#fff}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.8rem;white-space:nowrap}
+.locked{display:flex;gap:12px;align-items:flex-start;padding:20px 16px;font-size:.9rem}
+.locked .ic{width:28px;height:28px;font-size:.9rem;background:var(--c2)}
+.table-scroll{overflow-x:auto}
+
+/* dialog */
+.scrim{position:fixed;inset:0;background:rgba(17,19,24,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.scrim.open{display:flex}
+.dialog{background:#fff;border-radius:16px;max-width:560px;width:100%;max-height:calc(100vh - 32px);overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.dialog-h{padding:18px 20px 0;display:flex;align-items:flex-start;gap:8px}
+.dialog-h h2{font-size:1.15rem;margin:0;flex:1}
+.x{background:none;border:0;font-size:1.4rem;line-height:1;cursor:pointer;width:40px;height:40px;border-radius:8px;color:var(--muted)}
+.x:hover{background:var(--bg-alt)}
+.dialog-b{padding:12px 20px 4px}
+.dialog-f{padding:12px 20px 20px;display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.field{margin:0 0 14px}
+.field label,.field legend{display:block;font-weight:600;color:var(--ink);font-size:.9rem;margin-bottom:4px}
+.field .hint{font-size:.8rem;color:var(--muted);margin:0 0 6px}
+.field select,.field input[type=text],.field textarea{width:100%;min-height:44px;border:1px solid #9ea4b0;border-radius:10px;padding:8px 12px;background:#fff}
+.field textarea{min-height:84px;resize:vertical}
+.field [aria-invalid="true"]{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad)}
+.err{color:var(--bad);font-size:.84rem;font-weight:600;margin:6px 0 0}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;margin:0 0 10px}
+.check input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--blue)}
+fieldset{border:0;padding:0;margin:0 0 14px}
+.disclose{background:var(--bg-alt);border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:.88rem}
+.disclose h3{font-size:.92rem;display:flex;align-items:center;margin:0 0 6px}
+.disclose ol,.disclose ul{margin:0;padding-left:20px}
+.disclose li{margin:0 0 4px}
+.code{letter-spacing:.3em;font-family:ui-monospace,Menlo,monospace;font-size:1.3rem!important;max-width:220px}
+.demo{font-size:.8rem;background:var(--warn-soft);color:#5c3d00;border-radius:8px;padding:6px 10px;display:inline-block;margin:0 0 12px}
+.ways{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin:4px 0 8px}
+.lockbox{background:var(--bad-soft);border-radius:12px;padding:14px;font-size:.9rem;color:#5a1410}
+.lockbox strong{color:#5a1410}
+
+/* toast */
+.toasts{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:60;display:flex;flex-direction:column;gap:8px;width:min(520px,100% - 32px)}
+.toast{background:var(--ink);color:#fff;border-radius:12px;padding:12px 16px;font-size:.9rem;box-shadow:var(--shadow)}
+
+footer{padding:10px 0 40px;font-size:.85rem;color:var(--muted)}
+
+@media (max-width:1060px){.legend{grid-template-columns:repeat(2,minmax(0,1fr))}.legend li:last-child{grid-column:1/-1}}
+@media (max-width:960px){.work{grid-template-columns:1fr}}
+@media (max-width:640px){
+  .legend{grid-template-columns:1fr}
+  .who{margin-left:0;width:100%}.who select{flex:1}
+  .col-risk,.col-acc{display:none}
+  .meta{grid-template-columns:1fr}
+  .steps li{font-size:.66rem}
+  .access .actions{margin-left:0;width:100%}.access .actions .btn{width:100%}
+}
+@media (prefers-reduced-motion:no-preference){.btn,.try button{transition:background .15s,border-color .15s}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the document queue</a>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">CD</span>Compliance Documents</div>
+    <span class="concept">Concept prototype · sample data</span>
+    <div class="who">
+      <label for="who">Signed in as</label>
+      <select id="who"></select>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <h1 id="intro-h" class="sr">Compliance document workflow</h1>
+
+  <details class="try" open>
+    <summary><h2 id="try-h">Use Cases</h2><span class="try-hint">Pick one to switch role and open the document it uses</span></summary>
+    <ol id="scenarios" aria-labelledby="try-h"></ol>
+  </details>
+
+  <main id="main" class="work">
+    <div class="col">
+    <div class="access" id="access" aria-live="polite"></div>
+
+    <section class="panel" aria-labelledby="q-h">
+      <div class="panel-h">
+        <h2 id="q-h">Documents</h2>
+        <span style="margin-left:auto" id="uploadSlot"></span>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <caption class="sr">Compliance documents, with the status of each and what you can do with it</caption>
+          <thead><tr><th scope="col">Document</th><th scope="col" class="col-risk">Risk</th><th scope="col">Status</th><th scope="col" class="col-acc">Your access</th></tr></thead>
+          <tbody id="queue"></tbody>
+        </table>
+      </div>
+    </section>
+    </div>
+
+    <section class="panel" id="detail" aria-labelledby="d-h" tabindex="-1"></section>
+
+    <section class="panel audit" aria-labelledby="a-h" id="auditPanel"></section>
+  </main>
+
+  <footer>
+    Concept by Amit Marathe, based on the controls a regulated product has to design for. Related case study: <a href="/case-studies/reimagining-compliance-case-study-full.html">Reimagining Compliance</a>.
+  </footer>
+</div>
+
+<div class="scrim" id="scrim"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlg-h" id="dialog"></div></div>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- data (all fictional) ---------- */
+var RISK = ["", "Low", "Medium", "High"];
+var USERS = {
+  maya:   {id:"maya",   name:"Maya Chen",     initials:"MC", title:"Compliance Specialist", kind:"maker",   countries:["Vietnam","India","Peru"], limit:0, audit:false, phone:"42"},
+  daniel: {id:"daniel", name:"Daniel Okafor", initials:"DO", title:"Compliance Manager",    kind:"checker", countries:["Vietnam","India","Germany"], limit:2, audit:false, phone:"17"},
+  sofia:  {id:"sofia",  name:"Sofia Russo",   initials:"SR", title:"Head of Compliance",    kind:"head",    countries:"*", limit:3, audit:true, phone:"08"},
+  lena:   {id:"lena",   name:"Lena Park",     initials:"LP", title:"External auditor",      kind:"auditor", countries:"*", limit:0, audit:true, phone:"63"}
+};
+var SUPPLIERS = {
+  northwind: {name:"Northwind Seafoods",   country:"Vietnam", importers:2},
+  alpine:    {name:"Alpine Dairy GmbH",    country:"Germany", importers:3},
+  solandino: {name:"Sol Andino Foods",     country:"Peru",    importers:1},
+  kerala:    {name:"Kerala Spice Exports", country:"India",   importers:4}
+};
+var TYPES = {
+  "HACCP plan": 2,
+  "ISO 22000 certificate": 1,
+  "FDA food facility registration": 2,
+  "Certificate of analysis": 3,
+  "Label compliance review": 1,
+  "US Agent appointment letter": 1
+};
+var STATUS = {
+  draft:{label:"Draft",icon:"✎"}, review:{label:"In review",icon:"◔"}, changes:{label:"Changes requested",icon:"↩"},
+  approved:{label:"Approved",icon:"✓"}, withdrawn:{label:"Withdrawn",icon:"⊘"}
+};
+var DEMO_CODE = "123456", BACKUP_CODE = "4821-7730";
+
+var docs = [
+  {id:"D-1038", type:"Label compliance review", supplier:"alpine", risk:1, status:"approved", version:1, by:"daniel", file:"alpine-label-review-v1.pdf", expires:"2027-12-03", approvedBy:"sofia",
+   checks:[{s:"ok",t:"Supplier name matches the supplier profile"},{s:"ok",t:"Allergen statement found on all 4 labels"}]},
+  {id:"D-1042", type:"HACCP plan", supplier:"northwind", risk:2, status:"review", version:1, by:"maya", file:"northwind-haccp-2026.pdf", expires:"2027-11-30",
+   checks:[{s:"ok",t:"Supplier name matches the supplier profile"},{s:"ok",t:"Plan signed and dated by the facility's food safety lead"}]},
+  {id:"D-1043", type:"ISO 22000 certificate", supplier:"alpine", risk:1, status:"review", version:1, by:"daniel", file:"alpine-iso22000.pdf", expires:"2028-03-14",
+   checks:[{s:"ok",t:"Certificate number found in the certification body's register"},{s:"ok",t:"Expiry date found: 14 Mar 2028"}]},
+  {id:"D-1044", type:"FDA food facility registration", supplier:"solandino", risk:2, status:"review", version:1, by:"maya", file:"solandino-fda-registration.pdf", expires:"2026-12-31",
+   checks:[{s:"ok",t:"Registration number format is valid"},{s:"ok",t:"DUNS number matches the facility address"}]},
+  {id:"D-1045", type:"Certificate of analysis", supplier:"kerala", risk:3, status:"review", version:1, by:"maya", file:"kerala-coa-aflatoxin-lot-7731.pdf", expires:"2027-06-30",
+   checks:[{s:"ok",t:"Aflatoxin result is within the FDA action level"},{s:"ok",t:"Lot number matches the shipment"},{s:"flag",t:"Lab accreditation number not found on the certificate. The reviewer must confirm the lab is accredited."}]},
+  {id:"D-1046", type:"US Agent appointment letter", supplier:"northwind", risk:1, status:"draft", version:1, by:"maya", file:"northwind-us-agent-letter.pdf", expires:"2027-12-31",
+   checks:[{s:"ok",t:"Signed by an authorised officer of the facility"},{s:"ok",t:"US Agent name matches the FDA registration"}]}
+];
+
+var events = [];
+var seq = 2140;
+function seed(t, actor, action, doc, detail){ events.push({id:"EV-"+(++seq), t:t, actor:actor, action:action, doc:doc, detail:detail||""}); }
+seed("2026-12-02T08:12:00Z","daniel","Uploaded","D-1038","alpine-label-review-v1.pdf, version 1");
+seed("2026-12-02T08:12:40Z","system","Automated checks ran","D-1038","2 passed, 0 flagged");
+seed("2026-12-02T08:20:00Z","daniel","Submitted for review","D-1038","Routed to Sofia Russo");
+seed("2026-12-03T14:05:10Z","sofia","Step-up verification passed","D-1038","Authenticator app");
+seed("2026-12-03T14:05:30Z","sofia","Approved and e-signed","D-1038","Meaning: reviewed and approved");
+seed("2026-12-09T10:14:00Z","maya","Uploaded","D-1042","northwind-haccp-2026.pdf, version 1");
+seed("2026-12-09T10:14:35Z","system","Automated checks ran","D-1042","2 passed, 0 flagged");
+seed("2026-12-09T10:20:00Z","maya","Submitted for review","D-1042","Routed to Daniel Okafor, Sofia Russo");
+seed("2026-12-10T09:02:00Z","daniel","Uploaded","D-1043","alpine-iso22000.pdf, version 1");
+seed("2026-12-10T09:02:30Z","system","Automated checks ran","D-1043","2 passed, 0 flagged");
+seed("2026-12-10T09:05:00Z","daniel","Submitted for review","D-1043","Routed to Sofia Russo");
+seed("2026-12-11T11:40:00Z","maya","Uploaded","D-1044","solandino-fda-registration.pdf, version 1");
+seed("2026-12-11T11:40:30Z","system","Automated checks ran","D-1044","2 passed, 0 flagged");
+seed("2026-12-11T11:45:00Z","maya","Submitted for review","D-1044","Routed to Sofia Russo");
+seed("2026-12-12T15:30:00Z","maya","Uploaded","D-1045","kerala-coa-aflatoxin-lot-7731.pdf, version 1");
+seed("2026-12-12T15:30:40Z","system","Automated checks ran","D-1045","2 passed, 1 flagged");
+seed("2026-12-12T15:36:00Z","maya","Submitted for review","D-1045","Routed to Sofia Russo");
+seed("2026-12-13T09:10:00Z","maya","Uploaded","D-1046","northwind-us-agent-letter.pdf, version 1");
+seed("2026-12-13T09:10:30Z","system","Automated checks ran","D-1046","2 passed, 0 flagged");
+
+var me = USERS.maya, selected = "D-1042", auditFilter = "all";
+var lockState = {};   // per user: {fails, locked}
+
+/* ---------- helpers ---------- */
+function $(s, r){ return (r||document).querySelector(s); }
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function doc(id){ for (var i=0;i<docs.length;i++) if (docs[i].id===id) return docs[i]; return null; }
+function sup(d){ return SUPPLIERS[d.supplier]; }
+function title(d){ return d.type; }
+function covers(u, country){ return u.countries === "*" || u.countries.indexOf(country) > -1; }
+function nameOf(id){ return id === "system" ? "Registo (automated checks)" : USERS[id].name; }
+function fmtTime(iso){
+  var d = new Date(iso);
+  return d.toLocaleString("en-GB",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",timeZone:"UTC"}) + " UTC";
+}
+function fmtDate(s){ return new Date(s+"T00:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"}); }
+function log(action, docId, detail){ events.push({id:"EV-"+(++seq), t:new Date().toISOString(), actor:me.id, action:action, doc:docId, detail:detail||""}); }
+function sysLog(action, docId, detail){ events.push({id:"EV-"+(++seq), t:new Date().toISOString(), actor:"system", action:action, doc:docId, detail:detail||""}); }
+function toast(msg){
+  var t = document.createElement("div"); t.className = "toast"; t.textContent = msg;
+  $("#toasts").appendChild(t); setTimeout(function(){ t.remove(); }, 6000);
+}
+function pin(){ return ''; }
+function list(names){ return names.length < 2 ? names.join("") : names.slice(0,-1).join(", ") + " and " + names[names.length-1]; }
+
+/* ---------- entitlement rules ---------- */
+// Returns null if the user can approve, otherwise {kind, text}
+function approveBlock(u, d){
+  var c = sup(d).country;
+  if (u.kind === "auditor") return {kind:"role", text:"Auditors have read-only access. You can view documents and the full audit log, but you can't change anything."};
+  if (u.kind === "maker") return {kind:"role", text:"Your role, "+u.title+", can upload and submit documents but can't approve them."};
+  if (d.by === u.id) return {kind:"sod", text:"You uploaded this document, so someone else has to approve it. The person who creates a record can't also approve it."};
+  if (!covers(u, c)) return {kind:"country", text:"You aren't assigned to "+c+". Your countries are "+list(u.countries)+"."};
+  if (d.risk > u.limit) return {kind:"limit", text:RISK[d.risk]+"-risk documents need the Head of Compliance. You can approve up to "+RISK[u.limit]+" risk."};
+  return null;
+}
+function approvers(d){ return Object.keys(USERS).map(function(k){return USERS[k];}).filter(function(u){ return !approveBlock(u, d); }); }
+function canRequestChanges(u, d){ return (u.kind==="checker"||u.kind==="head") && covers(u, sup(d).country) && d.by !== u.id; }
+
+function accessLabel(d){
+  var u = me;
+  if (d.status === "review"){
+    var b = approveBlock(u, d);
+    if (!b) return {ok:true, t:"Can approve"};
+    return {ok:false, t:{role:"View only",sod:"You uploaded it",country:"Not your country",limit:"Over your limit"}[b.kind]};
+  }
+  if (d.status === "draft") return d.by===u.id ? {ok:true,t:"Can submit"} : {ok:false,t:"View only"};
+  if (d.status === "changes") return d.by===u.id ? {ok:true,t:"Needs your fix"} : {ok:false,t:"View only"};
+  if (d.status === "approved") return u.kind==="head" ? {ok:true,t:"Can withdraw"} : {ok:false,t:"View only"};
+  return {ok:false,t:"View only"};
+}
+
+/* ---------- render ---------- */
+function renderWho(){
+  var s = $("#who");
+  s.innerHTML = Object.keys(USERS).map(function(k){ var u=USERS[k]; return '<option value="'+k+'"'+(u===me?" selected":"")+'>'+esc(u.name)+' · '+esc(u.title)+'</option>'; }).join("");
+}
+function renderAccess(){
+  var u = me;
+  var can = {maker:"Upload and submit", checker:"Upload, review and approve", head:"Upload, approve and withdraw records", auditor:"Read only"}[u.kind];
+  $("#access").innerHTML =
+    '<div class="me"><span class="avatar" aria-hidden="true">'+u.initials+'</span><div><strong>'+esc(u.name)+'</strong><span class="sub">'+esc(u.title)+'</span></div></div>'+
+    '<dl><div><dt>Countries '+pin(2,"entitlements")+'</dt><dd>'+(u.countries==="*"?"All countries":esc(u.countries.join(", ")))+'</dd></div>'+
+    '<div><dt>Approval limit</dt><dd>'+(u.limit?("Up to "+RISK[u.limit]+" risk"):"Can't approve")+'</dd></div>'+
+    '<div><dt>Can</dt><dd>'+can+'</dd></div>'+
+    '<div><dt>Audit log</dt><dd>'+(u.audit?"Full access":"This document's history only")+'</dd></div></dl>';
+  $("#uploadSlot").innerHTML = (u.kind==="auditor") ? "" : '<button class="btn btn-primary" id="uploadBtn" type="button">Upload document</button>';
+}
+function statusChip(s){ return '<span class="chip s-'+s+'"><span aria-hidden="true">'+STATUS[s].icon+'</span>'+STATUS[s].label+'</span>'; }
+function renderQueue(){
+  var rows = docs.map(function(d){
+    var a = accessLabel(d), sp = sup(d);
+    return '<tr'+(d.id===selected?' class="sel"':'')+'>'+
+      '<td><button class="rowbtn" type="button" data-open="'+d.id+'"'+(d.id===selected?' aria-current="true"':'')+'>'+esc(title(d))+'</button>'+
+      '<span class="sub">'+d.id+' · '+esc(sp.name)+', '+esc(sp.country)+'</span></td>'+
+      '<td class="col-risk"><span class="risk risk-'+d.risk+'">'+RISK[d.risk]+'</span></td>'+
+      '<td>'+statusChip(d.status)+'</td>'+
+      '<td class="col-acc"><span class="acc '+(a.ok?"acc-yes":"acc-no")+'">'+a.t+'</span></td></tr>';
+  }).join("");
+  $("#queue").innerHTML = rows || '<tr><td colspan="4" class="empty">No documents yet.</td></tr>';
+}
+
+function stepState(d){
+  // steps: Uploaded, Checked, Submitted, Reviewed, Signed
+  var map = {draft:2, changes:2, review:3, approved:5, withdrawn:5};
+  return map[d.status];
+}
+function renderDetail(){
+  var d = doc(selected), el = $("#detail");
+  if (!d){ el.innerHTML = '<div class="empty">Pick a document from the list.</div>'; return; }
+  var sp = sup(d), done = stepState(d);
+  var steps = ["Uploaded","Automated checks","Submitted","Reviewed","E-signed record"].map(function(s,i){
+    var cls = i < done ? "done" : (i === done ? "now" : "");
+    return '<li class="'+cls+'"'+(i===done?' aria-current="step"':'')+'>'+s+'</li>';
+  }).join("");
+
+  var checks = d.checks.map(function(c){
+    var ic = c.s==="ok" ? '<span class="ic ic-ok" aria-hidden="true">✓</span><span class="sr">Passed:</span>'
+           : c.s==="flag" ? '<span class="ic ic-flag" aria-hidden="true">!</span><span class="sr">Flagged:</span>'
+           : '<span class="ic ic-man" aria-hidden="true">–</span><span class="sr">Manual:</span>';
+    return '<li>'+ic+'<span>'+esc(c.t)+'</span></li>';
+  }).join("");
+
+  // timeline: this document's history + who is next
+  var hist = events.filter(function(e){ return e.doc===d.id; }).map(function(e){
+    return '<li><strong>'+esc(nameOf(e.actor))+'</strong>: '+esc(e.action)+(e.detail?' <span class="sub">'+esc(e.detail)+'</span>':'')+'<span class="t">'+fmtTime(e.t)+'</span></li>';
+  }).join("");
+  var next = "";
+  if (d.status==="review"){ var ap = approvers(d).map(function(u){return u.name+" ("+u.title+")";}); next = "Next: approval by "+(ap.length?list(ap):"no one yet. Ask the Head of Compliance to assign a reviewer"); }
+  else if (d.status==="draft") next = "Next: "+nameOf(d.by)+" submits it for review";
+  else if (d.status==="changes") next = "Next: "+nameOf(d.by)+" uploads a corrected version";
+  else if (d.status==="approved") next = "Next: renewal reminder 60 days before it expires on "+fmtDate(d.expires);
+  var nEv = events.filter(function(e){ return e.doc===d.id; }).length;
+  if (next) hist += '<li class="next"><strong>'+esc(next)+'</strong></li>';
+
+  el.innerHTML =
+    '<div class="panel-h dhead"><h2 id="d-h">'+esc(title(d))+'</h2>'+statusChip(d.status)+'</div>'+
+    '<div class="panel-b">'+
+      '<dl class="meta">'+
+        '<div><dt>Document</dt><dd>'+d.id+', version '+d.version+'</dd></div>'+
+        '<div><dt>Supplier</dt><dd>'+esc(sp.name)+', '+esc(sp.country)+'</dd></div>'+
+        '<div><dt>Risk level</dt><dd><span class="risk risk-'+d.risk+'">'+RISK[d.risk]+'</span> <span class="sub">Set by the document type</span></dd></div>'+
+        '<div><dt>Expires</dt><dd>'+fmtDate(d.expires)+'</dd></div>'+
+        '<div><dt>File</dt><dd class="mono">'+esc(d.file)+'</dd></div>'+
+        '<div><dt>Uploaded by</dt><dd>'+esc(nameOf(d.by))+'</dd></div>'+
+      '</dl>'+
+      '<ol class="steps" aria-label="Workflow progress">'+steps+'</ol>'+
+      '<div class="sect"><h3>Actions '+pin(1,"maker-checker")+pin(2,"entitlements")+pin(4,"step-up authentication")+'</h3>'+actionsHtml(d)+'</div>'+
+      '<div class="sect"><h3>Automated checks by Registo</h3><ul class="checks">'+checks+'</ul>'+
+        '<p class="ai-note">Checks only suggest; a person makes the decision. A flagged item has to be confirmed by the reviewer before signing.</p></div>'+
+      '<details class="sect hist"'+(histOpen?' open':'')+'><summary><h3>Who has done what, and who is next</h3><span class="hcount">'+nEv+' '+(nEv===1?'entry':'entries')+'</span>'+
+        (next?'<span class="hnext"><span aria-hidden="true">●</span> '+esc(next)+'</span>':'')+'</summary><ol class="timeline">'+hist+'</ol></details>'+
+    '</div>';
+}
+
+function actionsHtml(d){
+  var u = me, out = [], why = "";
+  if (d.status === "review"){
+    var b = approveBlock(u, d);
+    if (b){
+      out.push('<button class="btn" type="button" aria-disabled="true" aria-describedby="why" data-act="blocked">Approve and sign</button>');
+      var who = approvers(d).map(function(x){ return x.name+" ("+x.title+")"; });
+      why = '<div class="why'+(b.kind==="sod"?" sod":"")+'" id="why"><p><strong>Why you can\'t approve:</strong> '+esc(b.text)+'</p>'+
+            '<p><strong>Who can:</strong> '+esc(who.length?list(who):"No one in your team has this permission yet.")+'</p></div>';
+    } else {
+      out.push('<button class="btn btn-primary" type="button" data-act="approve">Approve and sign</button>');
+    }
+    if (canRequestChanges(u, d)) out.push('<button class="btn btn-ghost" type="button" data-act="changes">Request changes</button>');
+  } else if (d.status === "draft"){
+    if (d.by === u.id){
+      out.push('<button class="btn btn-primary" type="button" data-act="submit">Submit for review</button>');
+      out.push('<button class="btn btn-danger" type="button" data-act="delete">Delete draft</button>');
+    } else why = '<div class="why" id="why"><p><strong>Nothing to do here yet.</strong> Only '+esc(nameOf(d.by))+', who uploaded this draft, can submit or delete it.</p></div>';
+  } else if (d.status === "changes"){
+    if (d.by === u.id) out.push('<button class="btn btn-primary" type="button" data-act="resubmit">Upload corrected version</button>');
+    else why = '<div class="why" id="why"><p><strong>Waiting on '+esc(nameOf(d.by))+'.</strong> They uploaded it, so they upload the corrected version.</p></div>';
+  } else if (d.status === "approved"){
+    if (u.kind === "head") out.push('<button class="btn btn-danger" type="button" data-act="withdraw">Withdraw record</button>');
+    else why = '<div class="why" id="why"><p><strong>This is a signed record.</strong> Only the Head of Compliance can withdraw it, and the original stays in the audit trail.</p></div>';
+  } else if (d.status === "withdrawn"){
+    why = '<div class="why" id="why"><p><strong>Withdrawn.</strong> The record and the reason it was withdrawn stay in the audit trail. Nothing is deleted.</p></div>';
+  }
+  var note = (d.status==="review" && !approveBlock(u, d)) ? '<p class="note">Approving needs a quick identity check. Viewing documents and requesting changes don\'t.</p>' : "";
+  return (out.length?'<div class="actionbar">'+out.join("")+'</div>':"") + why + note;
+}
+
+function renderAudit(){
+  var el = $("#auditPanel");
+  if (!me.audit){
+    el.innerHTML = '<div class="panel-h"><h2 id="a-h">Audit log</h2>'+pin(3,"audit trail")+pin(2,"entitlements")+'</div>'+
+      '<div class="locked"><span class="ic" aria-hidden="true">i</span><div><p><strong>The full audit log is for the Head of Compliance and auditors.</strong></p>'+
+      '<p>You can see each document\'s history in its panel. Every change you make, including attempts to verify your identity, is still recorded here.</p></div></div>';
+    return;
+  }
+  var opts = '<option value="all">All documents</option>'+docs.map(function(d){return '<option value="'+d.id+'"'+(auditFilter===d.id?" selected":"")+'>'+d.id+' · '+esc(d.type)+'</option>';}).join("");
+  var rows = events.filter(function(e){ return auditFilter==="all" || e.doc===auditFilter; }).slice().reverse().map(function(e){
+    var who = e.actor==="system" ? "Registo (automated)" : USERS[e.actor].name+'<span class="sub">'+esc(USERS[e.actor].title)+'</span>';
+    return '<tr><td class="mono">'+e.id+'</td><td>'+fmtTime(e.t)+'</td><td>'+who+'</td><td>'+esc(e.action)+'</td><td class="mono">'+(e.doc||"–")+'</td><td>'+esc(e.detail)+'</td></tr>';
+  }).join("");
+  el.innerHTML = '<div class="panel-h"><h2 id="a-h">Audit log</h2>'+pin(3,"audit trail")+
+    '<div class="audit-tools"><label for="af" class="sr">Filter by document</label><select id="af">'+opts+'</select>'+
+    '<button class="btn btn-ghost" type="button" id="exportBtn">Export CSV</button></div></div>'+
+    '<div class="panel-b" style="padding-bottom:0"><p class="append">Entries can only be added. No one, admins included, can edit or delete them. Each entry records who acted, what they did, when, and why.</p></div>'+
+    '<div class="table-scroll"><table><caption class="sr">Audit log entries, newest first</caption><thead><tr><th scope="col">Entry</th><th scope="col">When</th><th scope="col">Who</th><th scope="col">Action</th><th scope="col">Document</th><th scope="col">Detail</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+}
+
+function renderAll(){ setTopbar(); renderAccess(); renderQueue(); renderDetail(); renderAudit(); }
+
+function setTopbar(){ var tb = document.querySelector(".topbar"); if (tb) document.documentElement.style.setProperty("--tb", (tb.offsetHeight+12)+"px"); }
+window.addEventListener("resize", setTopbar); window.addEventListener("load", setTopbar); setTopbar();
+var histOpen = true;
+document.addEventListener("toggle", function(e){ if (e.target.classList && e.target.classList.contains("hist")) histOpen = e.target.open; }, true);
+
+/* ---------- dialogs ---------- */
+var lastFocus = null;
+function openDialog(html, onMount){
+  lastFocus = document.activeElement;
+  $("#dialog").innerHTML = html;
+  $("#scrim").classList.add("open");
+  if (onMount) onMount($("#dialog"));
+  var f = $("#dialog").querySelector("[autofocus]") || $("#dialog").querySelector("input,select,textarea,button");
+  if (f) f.focus();
+}
+function closeDialog(){
+  $("#scrim").classList.remove("open"); $("#dialog").innerHTML = "";
+  if (lastFocus && document.body.contains(lastFocus)) lastFocus.focus(); else $("#detail").focus();
+}
+function dlgHead(t, pins){ return '<div class="dialog-h"><h2 id="dlg-h">'+t+(pins||"")+'</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>'; }
+document.addEventListener("keydown", function(e){
+  if (!$("#scrim").classList.contains("open")) return;
+  if (e.key === "Escape"){ e.preventDefault(); closeDialog(); }
+  if (e.key === "Tab"){
+    var f = Array.prototype.filter.call($("#dialog").querySelectorAll("button,input,select,textarea,a[href]"), function(x){ return !x.disabled && x.offsetParent !== null; });
+    if (!f.length) return;
+    if (e.shiftKey && document.activeElement === f[0]){ e.preventDefault(); f[f.length-1].focus(); }
+    else if (!e.shiftKey && document.activeElement === f[f.length-1]){ e.preventDefault(); f[0].focus(); }
+  }
+});
+$("#scrim").addEventListener("click", function(e){ if (e.target.id === "scrim") closeDialog(); });
+$("#dialog").addEventListener("click", function(e){ if (e.target.closest("[data-close]")) closeDialog(); });
+
+function setErr(input, msg){
+  var id = input.id + "-err", old = document.getElementById(id);
+  if (old) old.remove();
+  if (msg){
+    input.setAttribute("aria-invalid","true");
+    var p = document.createElement("p"); p.className="err"; p.id=id; p.textContent=msg;
+    input.insertAdjacentElement("afterend", p);
+    input.setAttribute("aria-describedby", ((input.getAttribute("data-hint")||"")+" "+id).trim());
+  } else {
+    input.removeAttribute("aria-invalid");
+    if (input.getAttribute("data-hint")) input.setAttribute("aria-describedby", input.getAttribute("data-hint")); else input.removeAttribute("aria-describedby");
+  }
+}
+
+/* Step-up authentication: only for signing and withdrawing records */
+function stepUp(purpose, docId, onSuccess){
+  var st = lockState[me.id] || (lockState[me.id] = {fails:0, locked:false});
+  var mode = "app", resendAt = 0, timer = null;
+
+  function body(){
+    if (st.locked){
+      return dlgHead("Verify it's you", pin(4,"step-up authentication"))+
+        '<div class="dialog-b"><div class="lockbox" role="alert"><p><strong>Too many incorrect codes. Signing is paused for 15 minutes.</strong></p>'+
+        '<p>Nothing was approved or changed, and your review is still there. You can:</p>'+
+        '<ul><li>try again after 15 minutes,</li><li>use a backup code instead,</li><li>or ask Sofia Russo (Head of Compliance) to reset your sign-in.</li></ul></div></div>'+
+        '<div class="dialog-f"><button class="btn btn-ghost" type="button" data-reset>Reset the demo lock</button><button class="btn btn-ghost" type="button" data-backup>Use a backup code</button><button class="btn btn-primary" type="button" data-close>Close</button></div>';
+    }
+    var label = mode==="app" ? "6-digit code from your authenticator app" : mode==="sms" ? "6-digit code sent by text to the phone ending "+me.phone : "Backup code";
+    var hint = mode==="backup" ? "One of the backup codes you saved when you set up sign-in. Each code works once." : "Codes refresh every 30 seconds.";
+    var demo = mode==="backup" ? "Demo backup code: "+BACKUP_CODE : "Demo code: "+DEMO_CODE;
+    return dlgHead("Verify it's you", pin(4,"step-up authentication"))+
+      '<div class="dialog-b"><p>You\'re about to <strong>'+esc(purpose)+'</strong>. Because this changes an official record, we check it\'s really you.</p>'+
+      '<p class="demo">'+demo+'</p>'+
+      '<form id="authForm" novalidate><div class="field"><label for="code">'+label+'</label><p class="hint" id="code-hint">'+hint+'</p>'+
+      '<input type="text" id="code" class="code" data-hint="code-hint" aria-describedby="code-hint" autocomplete="one-time-code" inputmode="'+(mode==="backup"?"text":"numeric")+'" autofocus></div>'+
+      '<div class="ways"><span class="sub">Can\'t use this?</span>'+
+        (mode!=="app"?'<button class="btn-link" type="button" data-mode="app">Use authenticator app</button>':'')+
+        (mode!=="sms"?'<button class="btn-link" type="button" data-mode="sms">Text a code to the phone ending '+me.phone+'</button>':'')+
+        (mode==="sms"?'<button class="btn-link" type="button" data-resend>Send a new code</button><span class="sub" id="resendMsg" aria-live="polite"></span>':'')+
+        (mode!=="backup"?'<button class="btn-link" type="button" data-mode="backup">Use a backup code</button>':'')+
+      '</div>'+
+      '<p class="note">If none of these work, ask Sofia Russo to reset your sign-in. Your review notes are kept until then.</p>'+
+      '</form></div>'+
+      '<div class="dialog-f"><button class="btn btn-ghost" type="button" data-close>Cancel</button><button class="btn btn-primary" type="submit" form="authForm">Verify and continue</button></div>';
+  }
+  function mount(dlg){
+    var f = dlg.querySelector("#authForm");
+    if (f) f.addEventListener("submit", function(e){
+      e.preventDefault();
+      var inp = dlg.querySelector("#code"), v = inp.value.replace(/\s/g,"");
+      var ok = mode==="backup" ? v.toUpperCase()===BACKUP_CODE : v===DEMO_CODE;
+      if (!v){ setErr(inp, "Enter the code to continue."); inp.focus(); return; }
+      if (mode!=="backup" && !/^\d{6}$/.test(v)){ setErr(inp, "The code is 6 digits. Check you've entered all of them."); inp.focus(); return; }
+      if (!ok){
+        st.fails++;
+        log("Step-up verification failed", docId, "Attempt "+st.fails+" of 3, "+(mode==="backup"?"backup code":mode==="sms"?"text message":"authenticator app"));
+        if (st.fails >= 3){ st.locked = true; log("Signing paused for 15 minutes", docId, "3 failed verification attempts"); rerender(); renderAudit(); renderDetail(); return; }
+        setErr(inp, "That code didn't work. You have "+(3-st.fails)+" "+(3-st.fails===1?"try":"tries")+" left before signing pauses for 15 minutes.");
+        inp.select(); return;
+      }
+      st.fails = 0;
+      log("Step-up verification passed", docId, mode==="backup"?"Backup code":mode==="sms"?"Text message":"Authenticator app");
+      if (timer) clearInterval(timer);
+      onSuccess();
+    });
+    dlg.querySelectorAll("[data-mode]").forEach(function(b){ b.addEventListener("click", function(){ mode = b.getAttribute("data-mode"); rerender(); if (mode==="sms") toast("Code sent to the phone ending "+me.phone+". Demo code: "+DEMO_CODE); }); });
+    var r = dlg.querySelector("[data-resend]");
+    if (r) r.addEventListener("click", function(){
+      var left = Math.ceil((resendAt - Date.now())/1000), msg = dlg.querySelector("#resendMsg");
+      if (left > 0){ msg.textContent = " You can ask for a new code in "+left+" seconds."; return; }
+      resendAt = Date.now()+30000; msg.textContent = " New code sent.";
+    });
+    var rs = dlg.querySelector("[data-reset]");
+    if (rs) rs.addEventListener("click", function(){ st.locked=false; st.fails=0; log("Sign-in lock reset", docId, "Demo reset"); rerender(); renderAudit(); });
+    var bk = dlg.querySelector("[data-backup]");
+    if (bk) bk.addEventListener("click", function(){ st.locked=false; st.fails=0; mode="backup"; rerender(); });
+  }
+  function rerender(){ $("#dialog").innerHTML = body(); mount($("#dialog")); var f=$("#dialog").querySelector("[autofocus]")||$("#dialog").querySelector("button"); if(f) f.focus(); }
+  if (!$("#scrim").classList.contains("open")) openDialog(body(), mount); else rerender();
+}
+
+/* Approve: disclosure + signature meaning, then step-up */
+function approveFlow(d){
+  var sp = sup(d), flags = d.checks.filter(function(c){return c.s==="flag";});
+  var html = dlgHead("Approve and sign "+d.id, pin(5,"disclosures"))+
+    '<div class="dialog-b"><form id="apForm" novalidate>'+
+    '<p><strong>'+esc(d.type)+'</strong> for '+esc(sp.name)+', '+esc(sp.country)+'. Version '+d.version+', uploaded by '+esc(nameOf(d.by))+'.</p>'+
+    (flags.length?'<fieldset class="field"><legend>Flagged by automated checks</legend>'+flags.map(function(f,i){
+      return '<div class="check"><input type="checkbox" id="fl'+i+'" data-flag><label for="fl'+i+'">I checked this myself: '+esc(f.t)+'</label></div>';}).join("")+'</fieldset>':"")+
+    '<div class="field"><label for="meaning">What your signature means</label><p class="hint" id="meaning-hint">This is saved with your signature.</p>'+
+      '<select id="meaning" data-hint="meaning-hint" aria-describedby="meaning-hint"><option value="Reviewed and approved">I reviewed this document and it meets requirements</option><option value="Approved with a condition">I approve it with a condition (explain below)</option></select></div>'+
+    '<div class="field"><label for="cmt">Note for the record <span class="sub" style="display:inline">(needed if you add a condition)</span></label><textarea id="cmt"></textarea></div>'+
+    '<div class="disclose"><h3>What signing does</h3><ol>'+
+      '<li>This version becomes the official record that auditors and FDA inspectors see.</li>'+
+      '<li>It\'s shared with the '+sp.importers+' importers who monitor '+esc(sp.name)+'. The supplier agreed to this sharing when they joined.</li>'+
+      '<li>Your name, the date and time, and the meaning above are attached as an electronic signature. Under FDA rules (21 CFR Part 11) it counts the same as a handwritten one.</li>'+
+      '<li>We\'ll remind the team 60 days before it expires on '+fmtDate(d.expires)+'.</li></ol></div>'+
+    '</form></div>'+
+    '<div class="dialog-f"><button class="btn btn-ghost" type="button" data-close>Cancel</button><button class="btn btn-primary" type="submit" form="apForm">Continue to verify</button></div>';
+  openDialog(html, function(dlg){
+    dlg.querySelector("#apForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      var bad = false;
+      var unchecked = Array.prototype.filter.call(dlg.querySelectorAll("[data-flag]"), function(cb){ return !cb.checked; });
+      var old = dlg.querySelector("#flag-err"); if (old) old.remove();
+      if (unchecked.length){
+        var p=document.createElement("p"); p.className="err"; p.id="flag-err"; p.setAttribute("role","alert");
+        p.textContent="Confirm you've checked the flagged item before signing."; unchecked[0].closest("fieldset").appendChild(p); unchecked[0].focus(); bad=true;
+      }
+      var m = dlg.querySelector("#meaning").value, c = dlg.querySelector("#cmt");
+      if (!bad && m==="Approved with a condition" && c.value.trim().length < 10){ setErr(c, "Describe the condition in at least 10 characters."); c.focus(); bad=true; } else if (!bad) setErr(c,"");
+      if (bad) return;
+      var note = c.value.trim();
+      stepUp("approve and sign "+d.id, d.id, function(){
+        d.status="approved"; d.approvedBy=me.id;
+        log("Approved and e-signed", d.id, "Meaning: "+m.toLowerCase()+(note?". Note: "+note:"")+(flags.length?". Flagged item confirmed by reviewer":""));
+        closeDialog(); renderAll(); toast(d.id+" approved and signed. It's now the official record.");
+      });
+    });
+  });
+}
+
+function changesFlow(d){
+  openDialog(dlgHead("Request changes to "+d.id)+
+    '<div class="dialog-b"><form id="chForm" novalidate><div class="field"><label for="why-ch">What needs to change?</label><p class="hint" id="why-hint">'+esc(nameOf(d.by))+' will see this, and it\'s saved in the audit log.</p>'+
+    '<textarea id="why-ch" data-hint="why-hint" aria-describedby="why-hint" autofocus></textarea></div>'+
+    '<p class="note">You don\'t need to verify your identity for this, because it doesn\'t change the official record.</p></form></div>'+
+    '<div class="dialog-f"><button class="btn btn-ghost" type="button" data-close>Cancel</button><button class="btn btn-primary" type="submit" form="chForm">Send request</button></div>',
+  function(dlg){
+    dlg.querySelector("#chForm").addEventListener("submit", function(e){
+      e.preventDefault(); var t = dlg.querySelector("#why-ch");
+      if (t.value.trim().length < 10){ setErr(t, "Tell them what to change, in at least 10 characters."); t.focus(); return; }
+      d.status="changes"; log("Requested changes", d.id, t.value.trim()); closeDialog(); renderAll(); toast("Sent back to "+nameOf(d.by)+".");
+    });
+  });
+}
+
+function withdrawFlow(d){
+  var sp = sup(d);
+  openDialog(dlgHead("Withdraw record "+d.id, pin(5,"disclosures"))+
+    '<div class="dialog-b"><form id="wdForm" novalidate>'+
+    '<div class="disclose"><h3>What withdrawing does</h3><ul>'+
+      '<li>'+esc(sp.name)+' is shown as missing this document until a new one is approved.</li>'+
+      '<li>The '+sp.importers+' importers who monitor this supplier are told.</li>'+
+      '<li>Nothing is deleted. Auditors still see the original, who signed it and why it was withdrawn.</li></ul></div>'+
+    '<div class="field"><label for="wd">Reason for withdrawing</label><textarea id="wd" autofocus></textarea></div></form></div>'+
+    '<div class="dialog-f"><button class="btn btn-ghost" type="button" data-close>Keep record</button><button class="btn btn-danger" type="submit" form="wdForm">Continue to verify</button></div>',
+  function(dlg){
+    dlg.querySelector("#wdForm").addEventListener("submit", function(e){
+      e.preventDefault(); var t = dlg.querySelector("#wd");
+      if (t.value.trim().length < 10){ setErr(t, "Give a reason of at least 10 characters. Auditors will read it."); t.focus(); return; }
+      var reason = t.value.trim();
+      stepUp("withdraw record "+d.id, d.id, function(){
+        d.status="withdrawn"; log("Withdrew record", d.id, reason); closeDialog(); renderAll(); toast(d.id+" withdrawn. The original is kept in the audit trail.");
+      });
+    });
+  });
+}
+
+function submitFlow(d){
+  var ap = approvers(d).map(function(u){return u.name;});
+  d.status="review"; log("Submitted for review", d.id, "Routed to "+(ap.length?list(ap):"Head of Compliance"));
+  renderAll(); toast(d.id+" sent for review to "+(ap.length?list(ap):"the Head of Compliance")+".");
+}
+
+function deleteFlow(d){
+  openDialog(dlgHead("Delete draft "+d.id+"?")+
+    '<div class="dialog-b"><p>This removes the draft <strong>'+esc(d.type)+'</strong> for '+esc(sup(d).name)+'. It was never submitted, so it isn\'t a record.</p><p class="note">The audit log still shows that it was uploaded and deleted.</p></div>'+
+    '<div class="dialog-f"><button class="btn btn-ghost" type="button" data-close autofocus>Keep draft</button><button class="btn btn-danger" type="button" id="delGo">Delete draft</button></div>',
+  function(dlg){
+    dlg.querySelector("#delGo").addEventListener("click", function(){
+      log("Draft deleted", d.id, d.file); docs = docs.filter(function(x){return x!==d;}); selected = docs.length?docs[0].id:null;
+      closeDialog(); renderAll(); toast("Draft deleted.");
+    });
+  });
+}
+
+function resubmitFlow(d){
+  var name = d.file.replace(/(-v\d+)?\.pdf$/,"") + "-v"+(d.version+1)+".pdf";
+  openDialog(dlgHead("Upload corrected version")+
+    '<div class="dialog-b"><p>A new version of <strong>'+esc(d.type)+'</strong> replaces version '+d.version+'. Version '+d.version+' stays in the history.</p>'+
+    '<div class="field"><label for="rf">File</label><select id="rf"><option>'+esc(name)+'</option></select><p class="hint">This prototype uses sample files.</p></div></div>'+
+    '<div class="dialog-f"><button class="btn btn-ghost" type="button" data-close>Cancel</button><button class="btn btn-primary" type="button" id="rsGo">Upload and resubmit</button></div>',
+  function(dlg){
+    dlg.querySelector("#rsGo").addEventListener("click", function(){
+      d.version++; d.file=name; d.checks = d.checks.map(function(c){ return c.s==="flag"?{s:"ok",t:c.t.split(".")[0].replace("not found","found")}:c; });
+      log("Uploaded", d.id, name+", version "+d.version); sysLog("Automated checks ran", d.id, d.checks.length+" passed, 0 flagged");
+      d.status="review"; var ap = approvers(d).map(function(u){return u.name;});
+      log("Submitted for review", d.id, "Routed to "+list(ap));
+      closeDialog(); renderAll(); toast("Version "+d.version+" sent for review.");
+    });
+  });
+}
+
+function uploadFlow(){
+  var sups = Object.keys(SUPPLIERS).filter(function(k){ return covers(me, SUPPLIERS[k].country); });
+  var hidden = Object.keys(SUPPLIERS).length - sups.length;
+  openDialog(dlgHead("Upload a compliance document", pin(2,"entitlements")+pin(5,"disclosures"))+
+    '<div class="dialog-b"><form id="upForm" novalidate>'+
+    '<div class="field"><label for="ut">Document type</label><select id="ut">'+Object.keys(TYPES).map(function(t){return '<option>'+t+'</option>';}).join("")+'</select>'+
+      '<p class="hint" id="riskHint" aria-live="polite"></p></div>'+
+    '<div class="field"><label for="us">Supplier</label><p class="hint" id="us-hint">'+(hidden?"You only see suppliers in your countries ("+esc(me.countries.join(", "))+"). "+hidden+" other "+(hidden===1?"supplier is":"suppliers are")+" hidden.":"All suppliers are listed.")+'</p>'+
+      '<select id="us" aria-describedby="us-hint">'+sups.map(function(k){return '<option value="'+k+'">'+esc(SUPPLIERS[k].name)+', '+esc(SUPPLIERS[k].country)+'</option>';}).join("")+'</select></div>'+
+    '<div class="field"><label for="uf">File</label><select id="uf"><option>scan-2026-12.pdf</option><option>certificate-signed.pdf</option></select><p class="hint">This prototype uses sample files.</p></div>'+
+    '<fieldset class="field"><legend>Optional</legend>'+
+      '<div class="check"><input type="checkbox" id="ai" checked><label for="ai">Let Registo, the AI assistant, read this file to check names, numbers and dates. <span class="sub" style="display:inline">If you turn this off, the reviewer checks everything by hand.</span></label></div>'+
+      '<div class="check"><input type="checkbox" id="tr"><label for="tr">Add a certified English translation: <strong>US$45.00</strong>, billed to your company account. <span class="sub" style="display:inline">You\'re only charged if you tick this.</span></label></div>'+
+    '</fieldset>'+
+    '<div class="disclose"><h3>What happens next</h3><ol><li>It\'s saved as a draft that only you can submit.</li><li>When you submit it, it goes to someone who can approve it. That can\'t be you.</li><li>Every step is recorded in the audit log.</li></ol></div>'+
+    '</form></div>'+
+    '<div class="dialog-f"><button class="btn btn-ghost" type="button" data-close>Cancel</button><button class="btn btn-primary" type="submit" form="upForm">Upload as draft</button></div>',
+  function(dlg){
+    var ut = dlg.querySelector("#ut");
+    function rh(){ var r = TYPES[ut.value]; dlg.querySelector("#riskHint").textContent = "Risk level for this type: "+RISK[r]+(r===3?". It needs the Head of Compliance to approve.":"."); }
+    ut.addEventListener("change", rh); rh();
+    dlg.querySelector("#upForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      var n = 1047 + docs.filter(function(x){return +x.id.slice(2) >= 1047;}).length;
+      var id = "D-"+n, type = ut.value, s = dlg.querySelector("#us").value, ai = dlg.querySelector("#ai").checked, tr = dlg.querySelector("#tr").checked;
+      var d = {id:id, type:type, supplier:s, risk:TYPES[type], status:"draft", version:1, by:me.id, file:dlg.querySelector("#uf").value, expires:"2027-12-31",
+        checks: ai ? [{s:"ok",t:"Supplier name matches the supplier profile"},{s:"ok",t:"Expiry date found: 31 Dec 2027"}].concat(type==="Certificate of analysis"?[{s:"flag",t:"Lab accreditation number not found on the certificate. The reviewer must confirm the lab is accredited."}]:[])
+                   : [{s:"man",t:"Automated checks turned off by the uploader. The reviewer checks this by hand."}]};
+      docs.unshift(d); selected = id;
+      log("Uploaded", id, d.file+", version 1"+(tr?". Certified translation ordered (US$45.00)":""));
+      if (ai){ var fl = d.checks.filter(function(c){return c.s==="flag";}).length; sysLog("Automated checks ran", id, (d.checks.length-fl)+" passed, "+fl+" flagged"); }
+      else log("Automated checks declined", id, "Uploader chose a manual review");
+      closeDialog(); renderAll(); toast(id+" saved as a draft."); $("#detail").focus();
+    });
+  });
+}
+
+/* ---------- events ---------- */
+$("#who").addEventListener("change", function(e){ me = USERS[e.target.value]; renderAll(); toast("Now signed in as "+me.name+", "+me.title+"."); });
+document.addEventListener("click", function(e){
+  var o = e.target.closest("[data-open]");
+  if (o){ selected = o.getAttribute("data-open"); renderQueue(); renderDetail(); $("#detail").scrollTop = 0; if (window.innerWidth < 960) $("#detail").focus(); else { var b=$('[data-open="'+selected+'"]'); if(b) b.focus(); } return; }
+  var a = e.target.closest("[data-act]");
+  if (a){
+    var d = doc(selected), k = a.getAttribute("data-act");
+    if (k==="blocked"){ var w=$("#why"); if (w){ w.setAttribute("tabindex","-1"); w.focus(); } return; }
+    if (k==="approve") approveFlow(d);
+    if (k==="changes") changesFlow(d);
+    if (k==="withdraw") withdrawFlow(d);
+    if (k==="submit") submitFlow(d);
+    if (k==="delete") deleteFlow(d);
+    if (k==="resubmit") resubmitFlow(d);
+    return;
+  }
+  if (e.target.id==="uploadBtn") uploadFlow();
+  if (e.target.id==="exportBtn") exportCsv();
+  var sc = e.target.closest("[data-scn]");
+  if (sc){ var p = sc.getAttribute("data-scn").split(":"); me = USERS[p[0]]; selected = p[1]; renderWho(); renderAll(); $("#detail").scrollTop = 0; $("#detail").focus(); $("#detail").scrollIntoView({block:"start"}); }
+});
+document.addEventListener("change", function(e){ if (e.target.id==="af"){ auditFilter = e.target.value; renderAudit(); $("#af").focus(); } });
+
+function exportCsv(){
+  log("Exported audit log", "", auditFilter==="all"?"All documents":auditFilter);
+  var rows = [["entry","time_utc","actor","role","action","document","detail"]].concat(events.map(function(e){
+    return [e.id, e.t, nameOf(e.actor), e.actor==="system"?"system":USERS[e.actor].title, e.action, e.doc, e.detail];
+  }));
+  var csv = rows.map(function(r){ return r.map(function(v){ return '"'+String(v).replace(/"/g,'""')+'"'; }).join(","); }).join("\n");
+  var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv],{type:"text/csv"})); a.download = "audit-log.csv"; a.click();
+  renderAudit(); toast("Audit log exported. The export is in the log too.");
+}
+
+var SCN = [
+  ["maya:D-1042","Maya tries to approve a document she uploaded"],
+  ["daniel:D-1042","Daniel approves and signs it, with an identity check"],
+  ["daniel:D-1043","Daniel can't approve his own upload"],
+  ["daniel:D-1044","Daniel isn't assigned to Peru"],
+  ["daniel:D-1045","A high-risk certificate is over Daniel's limit"],
+  ["sofia:D-1045","Sofia approves a flagged high-risk certificate"],
+  ["sofia:D-1038","Sofia withdraws a signed record"],
+  ["lena:D-1038","Lena, an auditor, reads and exports the log"]
+];
+$("#scenarios").innerHTML = SCN.map(function(s){ return '<li><button type="button" data-scn="'+s[0]+'">'+esc(s[1])+'</button></li>'; }).join("");
+
+renderWho(); renderAll();
+})();
+</script>
+</body>
+</html>
