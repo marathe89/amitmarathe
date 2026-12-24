@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172b4c">
+<title>Registo mobile apps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<style>
+.launch{max-width:760px;margin:0 auto;padding:48px 20px}
+.launch h1{margin:0 0 8px;font-size:30px;color:var(--navy)}
+.launch>p{margin:0 0 28px;color:var(--ink2)}
+.apps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
+.apps a{display:flex;flex-direction:column;gap:6px;height:100%;padding:20px;border-radius:16px;background:#fff;border:1.5px solid var(--line);text-decoration:none;color:var(--ink)}
+.apps a:hover{border-color:var(--blue)}
+.apps b{font-size:18px;color:var(--blue)}
+.apps span{color:var(--ink2);font-size:14px}
+.apps code{margin-top:auto;font-size:12.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<main class="launch">
+  <h1>Registo mobile apps</h1>
+  <p>One app for each role, each at its own address. Open one on a phone to use it full-screen, or on a computer to see it in a phone frame.</p>
+  <ul class="apps">
+    <li><a href="buyer.html"><b>Buyer</b><span>Suppliers at risk, held shipments, document checks and AI agents.</span><code>registo-mobile/buyer.html</code></a></li>
+    <li><a href="supplier.html"><b>Supplier</b><span>Buyer requests, camera upload, FDA renewal and Regiscore.</span><code>registo-mobile/supplier.html</code></a></li>
+    <li><a href="consultant.html"><b>Consultant</b><span>Client portfolio, regulatory updates and client follow-ups.</span><code>registo-mobile/consultant.html</code></a></li>
+  </ul>
+</main>
+</body>
+</html>
