@@ -1,12 +1,12 @@
-/* Registo mobile app: one script for the buyer, supplier and consultant apps.
+/* Registo mobile app: one script for the buyer, seller and consultant apps.
    The role comes from <html data-role>. All data is sample data. */
 (function(){
 "use strict";
 var MEM = {};          /* each profile's state, kept while you switch between them */
 var ROUTER = null;     /* the running profile's router */
-var PROFILES = [["buyer","Buyer","Everfresh Import LLC","Amit"],["supplier","Supplier","Parle Mumbai","Neha"],["consultant","Consultant","3 client companies","Sara"]];
-var ABOUT = {buyer:"Watch suppliers, shipments and documents. Act on what's held or expiring, and approve what your AI agents draft.",
-  supplier:"Answer buyer requests, upload documents with your camera, and renew your FDA registration before the window closes.",
+var PROFILES = [["buyer","Buyer","Everfresh Import LLC","Amit"],["seller","Seller","Parle Mumbai","Neha"],["consultant","Consultant","3 client companies","Sara"]];
+var ABOUT = {buyer:"Watch sellers, shipments and documents. Act on what's held or expiring, and approve what your AI agents draft.",
+  seller:"Answer buyer requests, upload documents with your camera, and renew your FDA registration before the window closes.",
   consultant:"Keep every client in view: their risk, documents and the regulatory changes that affect them."};
 function boot(ROLE){
 var $ = function(s, r){ return (r||document).querySelector(s); }, $$ = function(s, r){ return [].slice.call((r||document).querySelectorAll(s)); };
@@ -30,8 +30,8 @@ function now(){ var d = new Date(); return String(d.getHours()).padStart(2,"0")+
 
 /* ================= data ================= */
 var D = {
- buyer:{ app:"Buyer", co:"Everfresh Import LLC", place:"Everfresh Delhi", places:["Everfresh Delhi","Everfresh Mumbai","Everfresh Kochi"], user:"Amit", score:62, listTab:"Suppliers",
-  scoreNext:"Expired and expiring supplier documents are holding it back.",
+ buyer:{ app:"Buyer", co:"Everfresh Import LLC", place:"Everfresh Delhi", places:["Everfresh Delhi","Everfresh Mumbai","Everfresh Kochi"], user:"Amit", score:62, listTab:"Sellers",
+  scoreNext:"Expired and expiring seller documents are holding it back.",
   items:[
    {id:"lt", n:"LT Foods", c:"India", cat:"Rice and grains", s:62, issue:"GMP certificate expired on 2 Dec", reg:"14523987610"},
    {id:"al", n:"Allanasons", c:"India", cat:"Frozen foods", s:66, issue:"Allergen statement expires in 21 days", reg:"12876534901"},
@@ -67,8 +67,8 @@ var D = {
    {id:"p8", n:"Extra virgin olive oil 1 L", by:"Olivar Andaluz", oid:"oa", cat:"Olive oil", c:"Spain", s:95, hs:"1509.20", issue:"No open issues", last:"Shipment 358 · arrives 4 Jan", docs:[]}],
   notifs:[["Shipment 343 is held","FDA is holding Amul's shipment at the Port of New York for labelling.","#ship/343","1 h"],["GMP certificate expired","LT Foods: Regiscore dropped to 62%.","#doc/d1","3 h"],["3 emails waiting for your approval","Document Expiry Follow-up drafted reminders.","#agents","4 h"],["Prior Notice not filed","Shipment 351 from Allanasons arrives in 3 days.","#ship/351","5 h"],["New document to check","Allanasons uploaded a HACCP plan.","#doc/d5","Today"]],
   tasks:["Get FDA Registration renewed for Everfresh Import LLC, Facility 3","Review LT Foods: Regiscore fell to 62% (high risk)","Call Fresh Harvest Exports about the certificate of analysis"],
-  ask:[["Which suppliers are high risk?","2 suppliers are high risk: <b>LT Foods (62%)</b>, because its GMP certificate expired, and <b>Allanasons (66%)</b>, because its allergen statement expires in 21 days. Asking both for updated documents would move them out of high risk."],["Why is shipment 343 held?","FDA is holding Amul's shipment 343 at the Port of New York for <b>labelling</b>. Sending the corrected label usually releases it in about 3 days."],["What should I do first today?","1. Ask Amul for the corrected label for shipment 343.<br>2. Get Prior Notice filed for shipment 351 (arrives 27 Dec).<br>3. Approve the 3 reminder emails your agent drafted."]]},
- supplier:{ app:"Supplier", co:"Parle", place:"Parle Mumbai", places:["Parle Mumbai","Parle Bengaluru","Parle Indore"], user:"Neha", score:60, listTab:"Buyers",
+  ask:[["Which sellers are high risk?","2 sellers are high risk: <b>LT Foods (62%)</b>, because its GMP certificate expired, and <b>Allanasons (66%)</b>, because its allergen statement expires in 21 days. Asking both for updated documents would move them out of high risk."],["Why is shipment 343 held?","FDA is holding Amul's shipment 343 at the Port of New York for <b>labelling</b>. Sending the corrected label usually releases it in about 3 days."],["What should I do first today?","1. Ask Amul for the corrected label for shipment 343.<br>2. Get Prior Notice filed for shipment 351 (arrives 27 Dec).<br>3. Approve the 3 reminder emails your agent drafted."]]},
+ seller:{ app:"Seller", co:"Parle", place:"Parle Mumbai", places:["Parle Mumbai","Parle Bengaluru","Parle Indore"], user:"Neha", score:60, listTab:"Buyers",
   scoreNext:"Uploading your GMP certificate raises it to about 73%.",
   items:[
    {id:"ev", n:"Everfresh Import LLC", c:"United States", cat:"Importer", s:91, issue:"2 open requests: allergen statement, HACCP plan"},
@@ -104,9 +104,9 @@ var D = {
   ask:[["How do I raise my Regiscore?","Your Regiscore is <b>60%</b>. Uploading the renewed <b>GMP certificate</b> raises it to about 73%, and renewing your FDA registration adds about 6 points more."],["When must I renew my FDA registration?","Food facility registrations are renewed between <b>1 October and 31 December</b> in even-numbered years. This year's window closes on <b>31 December 2026</b>, in 7 days."],["Which buyers are waiting on me?","<b>Golden Gate Foods</b> is waiting for your GMP certificate (due 27 Dec). Everfresh Import LLC and Atlantic Grocers asked for documents you already have, so you can send them now."]]},
  consultant:{ app:"Consultant", co:"Compliance consultant", place:"3 client companies", places:null, user:"Sara", score:75, listTab:"Clients",
   items:[
-   {id:"ev", n:"Everfresh Import LLC", c:"Delhi, India", cat:"Food importer", s:62, issue:"2 expired supplier documents · shipment 343 held", open:4},
+   {id:"ev", n:"Everfresh Import LLC", c:"Delhi, India", cat:"Food importer", s:62, issue:"2 expired seller documents · shipment 343 held", open:4},
    {id:"gf", n:"Golden Fields Foods", c:"Fresno, United States", cat:"Food manufacturer", s:78, issue:"FDA registration renewal due by 31 Dec", open:1},
-   {id:"cs", n:"Coastal Spice Co", c:"Kochi, India", cat:"Spice exporter", s:84, issue:"Import alert update names 2 of its suppliers (sample)", open:1}],
+   {id:"cs", n:"Coastal Spice Co", c:"Kochi, India", cat:"Spice exporter", s:84, issue:"Import alert update names 2 of its sellers (sample)", open:1}],
   docs:[
    {id:"c1", n:"GMP certificate", o:"LT Foods · for Everfresh Import LLC", oid:"ev", st:"Expired", dt:"Expired 2 Dec 2026", tpl:"GMP Certificate"},
    {id:"c2", n:"HACCP plan", o:"Allanasons · for Everfresh Import LLC", oid:"ev", st:"To check", dt:"Uploaded today, 08:12", tpl:"HACCP Plan", chk:"haccp"},
@@ -116,44 +116,44 @@ var D = {
   updates:[
    {id:"u1", t:"Food Traceability Rule (FSMA 204)", d:"Compliance date: 20 July 2028", who:"Everfresh Import LLC, Golden Fields Foods", body:"Companies that make, process, pack or hold foods on FDA's Food Traceability List must keep key data elements for critical tracking events and provide them to FDA within 24 hours when asked. FDA moved the compliance date to 20 July 2028."},
    {id:"u2", t:"Food facility registration renewal", d:"Window closes 31 December 2026", who:"Golden Fields Foods", body:"Food facility registrations must be renewed between 1 October and 31 December of each even-numbered year. Golden Fields Foods hasn't renewed yet."},
-   {id:"u3", t:"Import alert update: spices (sample)", d:"Published this week", who:"Coastal Spice Co", body:"A sample import alert update names 2 of Coastal Spice Co's suppliers. Shipments from listed firms may be detained without physical examination."}],
+   {id:"u3", t:"Import alert update: spices (sample)", d:"Published this week", who:"Coastal Spice Co", body:"A sample import alert update names 2 of Coastal Spice Co's sellers. Shipments from listed firms may be detained without physical examination."}],
   ships:[
    {id:"343", who:"Everfresh Import LLC", oid:"ev", port:"Port of New York", eta:"Arrived 20 Dec", st:"Held", pn:"Filed", fda:"Held for labelling", next:"Amul's corrected label usually releases it in about 3 days.", act:"Remind Everfresh to send the label", done:"Reminder sent to Everfresh Import LLC today."},
    {id:"351", who:"Everfresh Import LLC", oid:"ev", port:"Port of Savannah", eta:"Arrives 27 Dec", st:"Not filed", pn:"Not filed", fda:"Not yet at port", next:"Prior Notice isn't filed. Food without it is refused at the port.", act:"Ask Everfresh's broker to file Prior Notice", done:"Request sent to Everfresh's broker today."},
-   {id:"CS-77", who:"Coastal Spice Co", oid:"cs", port:"Port of Newark", eta:"Arrives 6 Jan", st:"In transit", pn:"Filed", fda:"Not yet at port", next:"An import alert update names this shipment's supplier (sample). Check it before it arrives.", act:"Tell Coastal Spice Co about the alert", done:"Coastal Spice Co was told today."},
+   {id:"CS-77", who:"Coastal Spice Co", oid:"cs", port:"Port of Newark", eta:"Arrives 6 Jan", st:"In transit", pn:"Filed", fda:"Not yet at port", next:"An import alert update names this shipment's seller (sample). Check it before it arrives.", act:"Tell Coastal Spice Co about the alert", done:"Coastal Spice Co was told today."},
    {id:"GF-118", who:"Golden Fields Foods", oid:"gf", port:"Port of Los Angeles", eta:"Arrived 19 Dec", st:"Cleared", pn:"Filed", fda:"May proceed", next:"Nothing to do."}],
   prods:[
    {id:"cp1", n:"Basmati rice 5 kg", by:"Everfresh Import LLC", oid:"ev", cat:"Rice and grains", c:"From LT Foods, India", s:62, hs:"1006.30", issue:"Matches an open FDA import alert for pesticide residues (sample)", last:"Shipment 352 · arrives 29 Dec", docs:["c1"]},
    {id:"cp2", n:"Cucumbers, fresh", by:"Golden Fields Foods", oid:"gf", cat:"Fresh produce", c:"Grown in California", s:76, hs:"0707.00", issue:"On the Food Traceability List: FSMA 204 records needed by 20 July 2028", last:"Shipment GF-118 · cleared", docs:["c3"]},
-   {id:"cp3", n:"Ground turmeric 200 g", by:"Coastal Spice Co", oid:"cs", cat:"Spices", c:"From Kerala Spice Traders, India", s:70, hs:"0910.30", issue:"Supplier named in an import alert update (sample)", last:"Shipment CS-77 · arrives 6 Jan", docs:["c4"]},
+   {id:"cp3", n:"Ground turmeric 200 g", by:"Coastal Spice Co", oid:"cs", cat:"Spices", c:"From Kerala Spice Traders, India", s:70, hs:"0910.30", issue:"Seller named in an import alert update (sample)", last:"Shipment CS-77 · arrives 6 Jan", docs:["c4"]},
    {id:"cp4", n:"Cheese slices 200 g", by:"Everfresh Import LLC", oid:"ev", cat:"Dairy", c:"From Amul, India", s:71, hs:"0406.30", issue:"Label held by FDA in shipment 343", last:"Shipment 343 · held", docs:["c5"]}],
   notifs:[["Golden Fields Foods: renewal due","FDA registration renewal closes 31 Dec.","#client/gf","1 h"],["Everfresh: shipment 343 held","Held for labelling at the Port of New York.","#client/ev","2 h"],["3 weekly digests drafted","Client Portfolio Monitor is waiting for your approval.","#agents","4 h"],["FSMA 204 affects 2 clients","Compliance date 20 July 2028.","#update/u1","Yesterday"]],
   tasks:["Golden Fields Foods: FDA registration renewal due by 31 Dec","Book a traceability plan review with Golden Fields Foods","Send Everfresh the December compliance report"],
-  ask:[["Which client needs me most?","<b>Everfresh Import LLC</b> (Regiscore 62%): 2 expired supplier documents and shipment 343 held for labelling. Then <b>Golden Fields Foods</b>, whose FDA registration renewal closes on 31 December."],["What does FSMA 204 mean for my clients?","The Food Traceability Rule applies to Everfresh Import LLC and Golden Fields Foods. They must keep key data elements for critical tracking events. The compliance date is <b>20 July 2028</b>."],["Summarise this week for my clients","Everfresh: 62%, 2 expired documents, 1 held shipment. Golden Fields: 78%, renewal due 31 Dec. Coastal Spice: 84%, import alert update to review (sample)."]]}
+  ask:[["Which client needs me most?","<b>Everfresh Import LLC</b> (Regiscore 62%): 2 expired seller documents and shipment 343 held for labelling. Then <b>Golden Fields Foods</b>, whose FDA registration renewal closes on 31 December."],["What does FSMA 204 mean for my clients?","The Food Traceability Rule applies to Everfresh Import LLC and Golden Fields Foods. They must keep key data elements for critical tracking events. The compliance date is <b>20 July 2028</b>."],["Summarise this week for my clients","Everfresh: 62%, 2 expired documents, 1 held shipment. Golden Fields: 78%, renewal due 31 Dec. Coastal Spice: 84%, import alert update to review (sample)."]]}
 }[ROLE];
 
 /* document checks against templates (citations are the rules each template checks) */
 var CHK = {
  haccp:{v:"Needs changes", c:"amber", r:[["ok","Hazard analysis","HACCP principle 1"],["ok","Critical control points identified","HACCP principle 2"],["fail","Critical limits for CCP 2","Missing · HACCP principle 3"],["ok","Monitoring procedures","HACCP principle 4"],["ok","Corrective actions","HACCP principle 5"],["warn","Verification schedule","Partly described · HACCP principle 6"],["ok","Signed and dated","Required by the template"]], fix:"Add critical limits for CCP 2 and complete the verification schedule."},
  haccpok:{v:"Compliant", c:"green", r:[["ok","Hazard analysis","HACCP principle 1"],["ok","Critical control points","HACCP principle 2"],["ok","Critical limits","HACCP principle 3"],["ok","Monitoring and corrective actions","HACCP principles 4 and 5"],["ok","Verification and records","HACCP principles 6 and 7"]]},
- coa:{v:"Needs changes", c:"amber", r:[["ok","Product name and supplier","Matches the purchase order"],["fail","Lot number","Missing: can't be matched to the shipment"],["ok","Test results and methods","Listed with methods"],["ok","Laboratory and signature","Signed by the lab"]], fix:"Ask Amul for a certificate that shows the lot number."},
+ coa:{v:"Needs changes", c:"amber", r:[["ok","Product name and seller","Matches the purchase order"],["fail","Lot number","Missing: can't be matched to the shipment"],["ok","Test results and methods","Listed with methods"],["ok","Laboratory and signature","Signed by the lab"]], fix:"Ask Amul for a certificate that shows the lot number."},
  coaok:{v:"Compliant", c:"green", r:[["ok","Product name","Parle-G 250 g"],["ok","Lot number","2611"],["ok","Test results and methods","Listed"],["ok","Laboratory and signature","Signed"]]},
  ffr:{v:"Compliant", c:"green", r:[["ok","Facility name and address","21 CFR 1.232"],["ok","Registration number","Valid in FDA data"],["ok","U.S. Agent named","21 CFR 1.227"],["ok","Product categories","21 CFR 170.3"],["warn","Renewal","Renew between 1 Oct and 31 Dec in even years (21 CFR 1.230)"]]},
  allergen:{v:"Compliant", c:"green", r:[["ok","Major food allergens declared","Includes the 9 major allergens (FALCPA, FASTER Act)"],["ok","Cross-contact statement","Present"],["ok","Signed and dated","Valid to 31 Aug 2027"]]},
  label:{v:"Needs changes", c:"amber", r:[["ok","Statement of identity","21 CFR 101.3"],["ok","Net quantity","21 CFR 101.105"],["fail","Added sugars in the Nutrition Facts","Missing · 21 CFR 101.9"],["ok","Ingredient list","21 CFR 101.4"],["ok","Allergen declaration","FD&C Act 403(w)"]], fix:"Add the added sugars line to the Nutrition Facts panel."}};
 
 /* AI agents: the same catalogue as the web portal (agents-data.js) */
-var RK = {buyer:"Buyer", supplier:"Supplier", consultant:"Consultant"}[ROLE];
+var RK = {buyer:"Buyer", seller:"Seller", consultant:"Consultant"}[ROLE];
 var CAT = (window.REGISTO_AGENTS || []).filter(function(a){ return a.r===RK; });
 function agG(id){ for (var i=0;i<CAT.length;i++) if (CAT[i].id===id) return CAT[i]; return null; }
-var FIRST = {buyer:"bdoc", supplier:"sreq", consultant:"cport"}[ROLE];
+var FIRST = {buyer:"bdoc", seller:"sreq", consultant:"cport"}[ROLE];
 var S = {appr:[], seq:0, mode:{}, lim:{}, risk:{}, run:null, res:{}, done:{}, sent:{}, reqDone:{}, reviewed:{}, log:[], tasks:D.tasks.map(function(t){ return {t:t, done:false}; }), chat:[], client:null, renewDone:false, uploaded:false, filt:{list:"all", docs:"all", q:""}};
 S.ag = {}; S.aiChk = {}; S.held = {}; S.renewPrep = 0; S.sentN = 0; S.hrs = 0; S.runs = 0;
 function agS(id){ var a = agG(id); return S.ag[id] || (S.ag[id] = {own:false, trial:false, on:true, sch:a.sch || "", mode:"ask", lim:25, risk:true, days:[60,30,7], sum:true, last:"Not run yet", runs:0}); }
 function agPack(id){ return CAT.filter(function(x){ return x.pack && x.pack.indexOf(id)>-1; })[0] || null; }
 function agOwn(id){ var a = agG(id); if (!a) return false; if (agS(id).own) return true; var p = agPack(id); return !!(p && agS(p.id).own); }
 function agMine(){ return CAT.filter(function(a){ return !a.pack && agOwn(a.id); }); }
-(function(){ var s = agS(FIRST); s.own = true; s.trial = true; s.runs = 1; s.last = {buyer:"Today, 07:00", supplier:"Yesterday, 16:00", consultant:"Monday, 07:00"}[ROLE]; })();
+(function(){ var s = agS(FIRST); s.own = true; s.trial = true; s.runs = 1; s.last = {buyer:"Today, 07:00", seller:"Yesterday, 16:00", consultant:"Monday, 07:00"}[ROLE]; })();
 function agModeTxt(s){ return {ask:"Human in the loop: you approve every email", auto:"Human in the loop: routine reminders go out, you approve the rest", off:"Human in the loop: no emails, tasks for you instead", full:"Full auto: sends on its own, up to "+s.lim+" emails a day"+(s.risk?", asks about sensitive ones":"")}[s.mode]; }
 function agNext(s){ if (!s.on) return "Paused"; return /hour|15 min/i.test(s.sch) ? "Within the hour" : /arrive|signs up|before each/i.test(s.sch) ? "When triggered" : "Tomorrow"; }
 
@@ -171,7 +171,7 @@ var RUNFX = {
   spre:function(){ S.held.m6 = 1; return "Held the Parle-G 250 g label back from Everfresh Import LLC until it's fixed"; }};
 
 /* ================= shell ================= */
-var LIST_IC = {buyer:"users", supplier:"users", consultant:"users"}[ROLE];
+var LIST_IC = {buyer:"users", seller:"users", consultant:"users"}[ROLE];
 var TABS = [["home","Home","home"],["list","Monitor",LIST_IC],["ships","Shipments","ship"],["docs","Documents","doc"],["more","Menu","more"]];
 /* top-level screens, and the tab each one belongs to */
 var TOP = {home:"home", list:"list", products:"list", ships:"ships", docs:"docs", more:"more"};
@@ -204,11 +204,11 @@ var SCR = {};
 SCR.home = function(){ var h = '<div><h2 class="hello">'+hello()+', '+esc(D.user)+'</h2><p class="sub">'+new Date(2026,11,24).toLocaleDateString("en-GB",{weekday:"long", day:"numeric", month:"long"})+' · '+esc(D.app)+' profile · <button type="button" class="lnk" data-profiles>Switch</button></p></div>';
   if (ROLE==="buyer"){ var hi = D.items.filter(function(i){ return i.s<70; }).length;
     h += '<section class="card score">'+ring(D.score)+'<div><h3>Your Regiscore</h3><p>'+band(D.score)[0]+'. '+esc(D.scoreNext)+'</p><button type="button" class="btn sm" data-ask>'+ic("spark","sm")+'Ask Registo AI</button></div></section>'+
-      '<ul class="kpis" aria-label="Today in numbers">'+kpi(hi,"Suppliers at risk","list:high",1)+kpi(D.prods.filter(function(p){ return p.s<70; }).length,"Products at risk","products:high",1)+kpi(D.ships.filter(shipNeeds).length+" of 86","Shipments need action","ships:act",1)+kpi(D.docs.filter(function(d){ return docSt(d)==="Expired"; }).length,"Expired documents","docs:Expired",1)+'</ul>'+
+      '<ul class="kpis" aria-label="Today in numbers">'+kpi(hi,"Sellers at risk","list:high",1)+kpi(D.prods.filter(function(p){ return p.s<70; }).length,"Products at risk","products:high",1)+kpi(D.ships.filter(shipNeeds).length+" of 86","Shipments need action","ships:act",1)+kpi(D.docs.filter(function(d){ return docSt(d)==="Expired"; }).length,"Expired documents","docs:Expired",1)+'</ul>'+
       '<section><h2 class="h2">Needs you today</h2></section><ul class="list">'+rowLink("#ship/343",ic("ship","sm"),"Shipment 343 is held","Amul · Port of New York · labelling",stTag("Held"),"red")+rowLink("#ship/351",ic("ship","sm"),"Prior Notice not filed","Shipment 351 · Allanasons · arrives 27 Dec",stTag("Not filed"),"red")+
       rowLink("#doc/d5",ic("doc","sm"),"Check the new HACCP plan","Allanasons · uploaded today",stTag("To check"))+rowLink("#doc/d1",ic("doc","sm"),"GMP certificate expired","LT Foods · Regiscore 62%",stTag("Expired"),"red")+'</ul>'+
       '<section><h2 class="h2">AI agent <a href="#agents">All agents</a></h2></section>'+agentStrip(); }
-  else if (ROLE==="supplier"){ var open = D.reqs.filter(function(r){ return !S.reqDone[r.id]; }).length, sc = S.uploaded ? 73 : D.score;
+  else if (ROLE==="seller"){ var open = D.reqs.filter(function(r){ return !S.reqDone[r.id]; }).length, sc = S.uploaded ? 73 : D.score;
     h += '<section class="card score">'+ring(sc)+'<div><h3>Your Regiscore</h3><p>'+(S.uploaded ? 'Up from 60% after your GMP certificate upload.' : esc(D.scoreNext))+'</p>'+(S.uploaded?'':'<button type="button" class="btn sm pri" data-upload="m1">'+ic("camera","sm")+'Upload now</button>')+'</div></section>'+
       (S.renewDone ? '<div class="banner blue"><span aria-hidden="true">'+ic("cal")+'</span><div><b>FDA renewal submitted</b><p>Parle Mumbai is renewed until 31 December 2028.</p></div></div>'
         : '<div class="banner"><span aria-hidden="true">'+ic("cal")+'</span><div><b>FDA renewal window closes in 7 days</b><p>Parle Mumbai’s food facility registration must be renewed by 31 December 2026.</p><a class="btn sm warn" href="#renew">Review renewal</a></div></div>')+
@@ -225,36 +225,36 @@ SCR.home = function(){ var h = '<div><h2 class="hello">'+hello()+', '+esc(D.user
 function monSwitch(cur){ return '<div class="seg" role="group" aria-label="Monitor" style="margin:0"><a href="#list" role="button" aria-pressed="'+(cur==="list")+'">'+ic(LIST_IC,"sm")+esc(D.listTab)+'</a><a href="#products" role="button" aria-pressed="'+(cur==="products")+'">'+ic("box","sm")+'Products</a></div>'; }
 SCR.products = function(){ var f = S.filt.prod || "all", q = (S.filt.pq || "").toLowerCase();
   var L = D.prods.filter(function(i){ return (f==="all" || band(i.s)[0].toLowerCase().indexOf(f)===0) && (!q || (i.n+" "+i.by+" "+i.cat+" "+i.hs).toLowerCase().indexOf(q)>-1); });
-  return monSwitch("products")+'<div class="search">'+ic("search","sm")+'<label class="sr" for="pq">Search products</label><input id="pq" type="search" placeholder="Search products, '+(ROLE==="supplier"?'categories':ROLE==="consultant"?'clients':'suppliers')+' or HS codes" value="'+esc(S.filt.pq||"")+'" autocomplete="off"></div>'+
+  return monSwitch("products")+'<div class="search">'+ic("search","sm")+'<label class="sr" for="pq">Search products</label><input id="pq" type="search" placeholder="Search products, '+(ROLE==="seller"?'categories':ROLE==="consultant"?'clients':'sellers')+' or HS codes" value="'+esc(S.filt.pq||"")+'" autocomplete="off"></div>'+
     '<div class="chips" role="group" aria-label="Filter by risk">'+[["all","All"],["high","High risk"],["moderate","Moderate"],["low","Low risk"]].map(function(c){ return '<button type="button" data-pf="'+c[0]+'" aria-pressed="'+(f===c[0])+'">'+c[1]+'</button>'; }).join("")+'</div>'+
     '<p class="note" id="pcount">'+L.length+' of '+D.prods.length+' products</p>'+
-    (L.length ? '<ul class="list">'+L.map(function(i){ return rowLink("#prod/"+i.id, ic("box","sm"), esc(i.n), esc((ROLE==="supplier"?i.cat:i.by)+' · '+i.issue), '<span class="tag '+band(i.s)[1]+'">'+i.s+'%</span>', band(i.s)[1]); }).join("")+'</ul>' : '<p class="card muted">No products match. Try another search or filter.</p>'); };
+    (L.length ? '<ul class="list">'+L.map(function(i){ return rowLink("#prod/"+i.id, ic("box","sm"), esc(i.n), esc((ROLE==="seller"?i.cat:i.by)+' · '+i.issue), '<span class="tag '+band(i.s)[1]+'">'+i.s+'%</span>', band(i.s)[1]); }).join("")+'</ul>' : '<p class="card muted">No products match. Try another search or filter.</p>'); };
 SCR.prod = function(id){ var pr = D.prods.filter(function(x){ return x.id===id; })[0]; if (!pr) return null; var b = band(pr.s), docs = D.docs.filter(function(d){ return pr.docs.indexOf(d.id)>-1; });
   var link = ROLE==="consultant" ? "#client/"+pr.oid : ROLE==="buyer" ? "#item/"+pr.oid : "";
   return '<section class="card"><div class="dh">'+ring(pr.s,"s")+'<div><h2>'+esc(pr.n)+'</h2><p class="muted">'+esc(pr.by)+' · '+esc(pr.cat)+'</p></div></div><dl class="dl" style="margin-top:14px"><div><dt>Risk</dt><dd><span class="tag '+b[1]+'">'+b[0]+'</span></dd></div><div><dt>HS code</dt><dd>'+esc(pr.hs)+'</dd></div><div style="grid-column:1/-1"><dt>'+(ROLE==="buyer"?"Origin":"Where it goes")+'</dt><dd>'+esc(pr.c)+'</dd></div><div style="grid-column:1/-1"><dt>Latest shipment</dt><dd>'+esc(pr.last)+'</dd></div></dl></section>'+
     '<div class="banner '+(pr.s<70?'red':pr.s<90?'':'blue')+'"><div><b>'+(pr.issue==="No open issues"?'All good':'What needs attention')+'</b><p style="margin-bottom:0">'+esc(pr.issue)+'</p></div></div>'+
     '<section><h2 class="h2">Documents for this product</h2></section>'+(docs.length ? '<ul class="list">'+docs.map(function(d){ return rowLink("#doc/"+d.id, ic("doc","sm"), esc(d.n), esc(docDt(d)), stTag(docSt(d))); }).join("")+'</ul>' : '<p class="card muted">No documents needed right now.</p>')+
-    '<div class="btns col">'+(ROLE==="supplier" ? '<button type="button" class="btn pri" data-upload="'+(pr.docs[0]||"")+'">'+ic("upload","sm")+'Upload a document for it</button>' : '<button type="button" class="btn pri" data-compose="'+esc(pr.by)+'" data-subj="'+esc(pr.n+": "+pr.issue)+'">'+ic("mail","sm")+'Message '+esc(pr.by)+'</button>')+
+    '<div class="btns col">'+(ROLE==="seller" ? '<button type="button" class="btn pri" data-upload="'+(pr.docs[0]||"")+'">'+ic("upload","sm")+'Upload a document for it</button>' : '<button type="button" class="btn pri" data-compose="'+esc(pr.by)+'" data-subj="'+esc(pr.n+": "+pr.issue)+'">'+ic("mail","sm")+'Message '+esc(pr.by)+'</button>')+
       '<button type="button" class="btn" data-task-add="'+esc(pr.n+": "+pr.issue)+'">'+ic("task","sm")+'Add to my tasks</button>'+(link ? '<a class="btn" href="'+link+'">See '+esc(pr.by)+'</a>' : '')+'</div>'; };
 SCR.list = function(){ var f = S.filt.list, q = S.filt.q.toLowerCase();
-  if (ROLE==="supplier"){ var open = D.reqs.filter(function(r){ return !S.reqDone[r.id]; });
+  if (ROLE==="seller"){ var open = D.reqs.filter(function(r){ return !S.reqDone[r.id]; });
     return monSwitch("list")+'<section><h2 class="h2">Open requests ('+open.length+')</h2></section>'+(open.length ? '<ul class="list">'+open.map(function(r){ return rowLink("#req/"+r.id, ini(r.b), esc(r.d), esc(r.b)+' · '+esc(r.due), r.id==="r3" && !S.uploaded ? stTag("Expired") : stTag("Requested")); }).join("")+'</ul>' : '<p class="card muted">No open requests. Every buyer has what they asked for.</p>')+
       '<section><h2 class="h2">Your buyers</h2></section><ul class="list">'+D.items.map(function(b){ var n = D.reqs.filter(function(r){ return r.bid===b.id && !S.reqDone[r.id]; }).length; return rowLink("#item/"+b.id, ini(b.n), esc(b.n), esc(b.c+' · '+b.cat), n ? '<span class="tag blue">'+n+' open</span>' : ''); }).join("")+'</ul>'; }
   var L = D.items.filter(function(i){ return (f==="all" || band(i.s)[0].toLowerCase().indexOf(f)===0) && (!q || (i.n+" "+i.c+" "+i.cat).toLowerCase().indexOf(q)>-1); });
-  var noun = ROLE==="consultant" ? "clients" : "suppliers";
+  var noun = ROLE==="consultant" ? "clients" : "sellers";
   return monSwitch("list")+'<div class="search">'+ic("search","sm")+'<label class="sr" for="lq">Search '+noun+'</label><input id="lq" type="search" placeholder="Search '+noun+'" value="'+esc(S.filt.q)+'" autocomplete="off"></div>'+
     '<div class="chips" role="group" aria-label="Filter by risk">'+[["all","All"],["high","High risk"],["moderate","Moderate"],["low","Low risk"]].map(function(c){ return '<button type="button" data-lf="'+c[0]+'" aria-pressed="'+(f===c[0])+'">'+c[1]+'</button>'; }).join("")+'</div>'+
     '<p class="note" id="lcount">'+L.length+' of '+D.items.length+' '+noun+'</p>'+
     (L.length ? '<ul class="list">'+L.map(function(i){ return rowLink((ROLE==="consultant"?"#client/":"#item/")+i.id, ini(i.n), esc(i.n), esc(i.issue), '<span class="tag '+band(i.s)[1]+'">'+i.s+'%</span>', band(i.s)[1]); }).join("")+'</ul>' : '<p class="card muted">No '+noun+' match. Try another search or filter.</p>'); };
-SCR.docs = function(){ var f = S.filt.docs, sts = ROLE==="supplier" ? ["all","Expired","Due soon","Needs changes","Valid"] : ["all","Expired","Expiring","Missing","To check","Valid"];
+SCR.docs = function(){ var f = S.filt.docs, sts = ROLE==="seller" ? ["all","Expired","Due soon","Needs changes","Valid"] : ["all","Expired","Expiring","Missing","To check","Valid"];
   var L = D.docs.filter(function(d){ return (ROLE!=="consultant" || !S.client || d.oid===S.client) && (f==="all" || docSt(d)===f || (f==="Missing" && docSt(d)==="Requested")); });
-  return '<div class="btns"><button type="button" class="btn pri full" data-upload="">'+ic("camera","sm")+(ROLE==="supplier"?'Scan or upload a document':'Scan a document to check')+'</button></div>'+
+  return '<div class="btns"><button type="button" class="btn pri full" data-upload="">'+ic("camera","sm")+(ROLE==="seller"?'Scan or upload a document':'Scan a document to check')+'</button></div>'+
     '<div class="chips" role="group" aria-label="Filter by status">'+sts.map(function(s){ return '<button type="button" data-df="'+s+'" aria-pressed="'+(f===s)+'">'+(s==="all"?"All":s)+'</button>'; }).join("")+'</div>'+
     (L.length ? '<ul class="list">'+L.map(function(d){ return rowLink("#doc/"+d.id, ic("doc","sm"), esc(d.n), esc(d.o)+' · '+esc(docDt(d)), stTag(docSt(d)), {Expired:"red",Missing:"red",Expiring:"amber","Needs changes":"amber","Due soon":"amber",Valid:"green",Compliant:"green"}[docSt(d)]); }).join("")+'</ul>' : '<p class="card muted">No documents with this status.</p>'); };
 function docSt(d){ if (S.reviewed[d.id]) return S.reviewed[d.id]; if (d.id==="m1" && S.uploaded) return "Valid"; if (d.id==="m4" && S.renewDone) return "Valid"; if (S.done["rem-"+d.id] && /Expired|Expiring|Missing/.test(d.st)) return "Requested"; return d.st; }
 function docDt(d){ if (d.id==="m1" && S.uploaded) return "Uploaded today, valid to Dec 2027"; if (d.id==="m4" && S.renewDone) return "Renewed until 31 Dec 2028"; if (S.done["rem-"+d.id]) return "Reminder sent today"+(S.done["rem-"+d.id]==="agent"?" by your AI agent":""); if (S.done["chg-"+d.id]) return "Change request sent today by your AI agent"; return d.dt; }
 SCR.agents = function(){ var L = agMine(), more = CAT.filter(function(a){ return !agOwn(a.id); }).length, full = L.filter(function(a){ return agS(a.id).mode==="full"; }).length;
-  var base = {buyer:[41,18], supplier:[33,14], consultant:[57,26]}[ROLE];
+  var base = {buyer:[41,18], seller:[33,14], consultant:[57,26]}[ROLE];
   return '<div><h2 class="hello" style="font-size:18px">AI agents</h2><p class="sub">They monitor, check, remind and follow up for you, on a schedule. Choose <b>human in the loop</b> to approve each email, or <b>full auto</b> to let them send on their own.</p></div>'+
     '<ul class="kpis" aria-label="Agents in numbers"><li><button type="button" data-go="agents"><b>'+L.filter(function(a){ return agS(a.id).on; }).length+' of '+L.length+'</b><span>Agents running</span></button></li><li><button type="button" data-agtoap'+(S.appr.length?' class="bad"':'')+'><b>'+S.appr.length+'</b><span>Waiting for you</span></button></li>'+
       '<li><button type="button" data-go="agentlog"><b>'+(base[0]+S.sentN)+'</b><span>Emails sent by agents</span></button></li><li><button type="button" data-go="agentlog"><b>'+Math.round(base[1]+S.hrs)+'</b><span>Hours saved this month</span></button></li></ul>'+
@@ -291,18 +291,18 @@ SCR.more = function(){ var nm = agMine().length, ap = S.appr.length, sn = D.ship
   function grp(t, rows){ return '<section><h2 class="h2">'+t+'</h2></section><ul class="list">'+rows.join("")+'</ul>'; }
   return '<section class="card row" style="padding:14px"><span class="av" aria-hidden="true">'+ini(D.user+" "+D.co)+'</span><span class="tx"><b>'+esc(D.user)+'</b><small>'+esc(D.co)+' · '+esc(D.app)+' profile</small></span></section>'+
     grp("Automate", [rowLink("#agents", ic("robot","sm"), "AI agents", nm+" running"+(ap?" · "+ap+" waiting for you":""), ap ? '<span class="tag amber">'+ap+'</span>' : ''), rowLink("#market", ic("spark","sm"), "Agent Marketplace", CAT.filter(function(a){ return !agOwn(a.id); }).length+" agents you don't have yet")])+
-    grp(ROLE==="supplier" ? "Your buyers and products" : ROLE==="consultant" ? "Your clients" : "Find qualified suppliers", [rowLink("#list", ic(LIST_IC,"sm"), ROLE==="supplier" ? "Buyers and requests" : ROLE==="consultant" ? "Clients" : "Monitor suppliers", D.items.length+" "+D.listTab.toLowerCase()), rowLink("#products", ic("box","sm"), ROLE==="supplier" ? "My products" : "Monitor products", D.prods.length+" products"+(pr?" · "+pr+" at risk":""))])+
-    grp("Get compliant", [rowLink("#ships", ic("ship","sm"), "Shipments", sn ? sn+" need action" : "Nothing needs action"), rowLink("#docs", ic("doc","sm"), "Documents", D.docs.length+" documents")].concat(ROLE==="supplier" ? [rowLink("#renew", ic("cal","sm"), "FDA renewal", S.renewDone ? "Submitted" : "Window closes 31 Dec")] : []))+
+    grp(ROLE==="seller" ? "Your buyers and products" : ROLE==="consultant" ? "Your clients" : "Find qualified sellers", [rowLink("#list", ic(LIST_IC,"sm"), ROLE==="seller" ? "Buyers and requests" : ROLE==="consultant" ? "Clients" : "Monitor sellers", D.items.length+" "+D.listTab.toLowerCase()), rowLink("#products", ic("box","sm"), ROLE==="seller" ? "My products" : "Monitor products", D.prods.length+" products"+(pr?" · "+pr+" at risk":""))])+
+    grp("Get compliant", [rowLink("#ships", ic("ship","sm"), "Shipments", sn ? sn+" need action" : "Nothing needs action"), rowLink("#docs", ic("doc","sm"), "Documents", D.docs.length+" documents")].concat(ROLE==="seller" ? [rowLink("#renew", ic("cal","sm"), "FDA renewal", S.renewDone ? "Submitted" : "Window closes 31 Dec")] : []))+
     grp("Stay compliant", [rowLink("#notifs", ic("bell","sm"), "Notifications", D.notifs.length+" new"), rowLink("#tasks", ic("task","sm"), "My tasks", openTasks()+" open")].concat(ROLE==="consultant" ? [rowLink("#updates", ic("law","sm"), "Regulatory updates", D.updates.length+" affect your clients")] : []))+
     '<section><h2 class="h2">Switch profile</h2></section><ul class="list">'+PROFILES.map(function(x){ var cur = x[0]===ROLE; return '<li><button type="button" class="row" data-profile="'+x[0]+'"'+(cur?' aria-current="true"':'')+'><span class="av" aria-hidden="true">'+ic("switch","sm")+'</span><span class="tx"><b>'+x[1]+'</b><small>'+esc(x[3])+' · '+esc(x[2])+'</small></span>'+(cur?'<span class="tag blue">Current</span>':ic("chev","sm"))+'</button></li>'; }).join("")+'</ul>'+
-    '<ul class="list"><li><a class="row" href="../registo-dashboards.html?role='+({buyer:"Buyer",supplier:"Supplier",consultant:"Consultant"}[ROLE])+'"><span class="av" aria-hidden="true">'+ic("desk","sm")+'</span><span class="tx"><b>Open the desktop portal</b><small>Full dashboards, Marketplace and reports</small></span>'+ic("chev","sm")+'</a></li></ul>'+
+    '<ul class="list"><li><a class="row" href="../registo-dashboards.html?role='+({buyer:"Buyer",seller:"Seller",consultant:"Consultant"}[ROLE])+'"><span class="av" aria-hidden="true">'+ic("desk","sm")+'</span><span class="tx"><b>Open the desktop portal</b><small>Full dashboards, Marketplace and reports</small></span>'+ic("chev","sm")+'</a></li></ul>'+
     '<p class="note">Registo mobile prototype. Companies, documents, shipments and prices are sample data.</p>'; };
 SCR.tasks = function(){ return '<form class="card" data-addtask style="padding:12px"><div class="fld"><label for="nt">New task</label><input type="text" id="nt" placeholder="What needs doing?"></div><button type="submit" class="btn sm pri" style="margin-top:10px">Add task</button></form>'+
   '<ul class="list">'+S.tasks.map(function(t, i){ return '<li><label class="row" style="cursor:pointer"><input type="checkbox" data-task="'+i+'"'+(t.done?' checked':'')+' style="width:22px;height:22px;accent-color:#123a70;flex:none"><span class="tx"><b style="font-weight:600'+(t.done?';text-decoration:line-through;color:#606877':'')+'">'+esc(t.t)+'</b></span></label></li>'; }).join("")+'</ul>'; };
 SCR.notifs = function(){ return '<ul class="list">'+D.notifs.map(function(n){ return rowLink(n[2], ic("bell","sm"), esc(n[0]), esc(n[1])+' · '+n[3]); }).join("")+'</ul>'; };
 function shipNeeds(s){ return (s.st==="Held" || s.st==="Not filed" || !!s.act && s.st!=="Cleared") && !S.done["ship-"+s.id]; }
 SCR.ships = function(){ var f = S.filt.ship || "all", L = D.ships.filter(function(s){ return f==="all" || (f==="act" ? shipNeeds(s) : f==="move" ? /In transit|On time/.test(s.st) : s.st==="Cleared"); }), n = D.ships.filter(shipNeeds).length;
-  return '<div><h2 class="hello" style="font-size:18px">'+{buyer:"Shipments coming to you", supplier:"Shipments to your buyers", consultant:"Your clients' shipments"}[ROLE]+'</h2><p class="sub">'+(ROLE==="buyer"?'86 due in the next 30 days; the 5 soonest are shown.':D.ships.length+' shipments.')+' '+n+' need'+(n===1?'s':'')+' action.</p></div>'+
+  return '<div><h2 class="hello" style="font-size:18px">'+{buyer:"Shipments coming to you", seller:"Shipments to your buyers", consultant:"Your clients' shipments"}[ROLE]+'</h2><p class="sub">'+(ROLE==="buyer"?'86 due in the next 30 days; the 5 soonest are shown.':D.ships.length+' shipments.')+' '+n+' need'+(n===1?'s':'')+' action.</p></div>'+
     '<div class="chips" role="group" aria-label="Filter shipments">'+[["all","All"],["act","Needs action"],["move","On the way"],["done","Cleared"]].map(function(c){ return '<button type="button" data-sf="'+c[0]+'" aria-pressed="'+(f===c[0])+'">'+c[1]+'</button>'; }).join("")+'</div>'+
     (L.length ? '<ul class="list">'+L.map(function(s){ return rowLink("#ship/"+s.id, ic("ship","sm"), "Shipment "+esc(s.id), esc(s.who)+' · '+esc(s.eta), stTag(shipSt(s)), {Held:"red","Not filed":"red"}[shipSt(s)]); }).join("")+'</ul>' : '<p class="card muted">No shipments with this status.</p>'); };
 function shipSt(s){ return S.done["ship-"+s.id] ? "Requested" : s.st; }
@@ -314,7 +314,7 @@ SCR.ship = function(id){ var s = D.ships.filter(function(x){ return x.id===id; }
     '<a class="btn full" href="'+plink+'">See '+esc(s.who)+'</a>'; };
 SCR.item = function(id){ var it = D.items.filter(function(x){ return x.id===id; })[0]; if (!it) return null; var b = band(it.s);
   var head = '<section class="card"><div class="dh">'+ring(it.s,"s")+'<div><h2>'+esc(it.n)+'</h2><p class="muted">'+esc(it.c)+' · '+esc(it.cat)+'</p></div></div><dl class="dl" style="margin-top:14px"><div><dt>Risk</dt><dd><span class="tag '+b[1]+'">'+b[0]+'</span></dd></div>'+(it.reg?'<div><dt>FDA registration</dt><dd>'+esc(it.reg)+'</dd></div>':'')+'</dl></section>';
-  if (ROLE==="supplier"){ var R = D.reqs.filter(function(r){ return r.bid===id; });
+  if (ROLE==="seller"){ var R = D.reqs.filter(function(r){ return r.bid===id; });
     return head+'<section><h2 class="h2">Their requests</h2></section>'+(R.length ? '<ul class="list">'+R.map(function(r){ return rowLink("#req/"+r.id, ic("doc","sm"), esc(r.d), S.reqDone[r.id] ? "Sent today" : esc(r.due), S.reqDone[r.id] ? stTag("Shared") : stTag("Requested")); }).join("")+'</ul>' : '<p class="card muted">No open requests from this buyer.</p>')+
       '<button type="button" class="btn full" data-compose="'+esc(it.n)+'">'+ic("mail","sm")+'Message '+esc(it.n)+'</button>'; }
   var docs = D.docs.filter(function(d){ return d.oid===id; });
@@ -337,11 +337,11 @@ SCR.req = function(id){ var r = D.reqs.filter(function(x){ return x.id===id; })[
     (S.reqDone[id] ? '<div class="banner blue"><div><b>✓ Sent to '+esc(r.b)+(S.reqDone[id]==="agent"?' by Buyer Request Responder':'')+'</b><p style="margin-bottom:0">They were told by email. It shows as Shared on their side.</p></div></div>'
       : ok ? '<button type="button" class="btn pri full" data-send="'+id+'">'+ic("mail","sm")+'Send to '+esc(r.b)+'</button><p class="note">Registo checks the document is valid and signed before it goes.</p>'
       : '<div class="banner red"><div><b>Can\'t send an expired document</b><p>Upload the renewed '+esc(d.n.toLowerCase())+' first.</p><button type="button" class="btn sm pri" data-upload="'+d.id+'">'+ic("camera","sm")+'Upload now</button></div></div>'); };
-SCR.doc = function(id){ var d = D.docs.filter(function(x){ return x.id===id; })[0]; if (!d) return null; var st = docSt(d), canRem = ROLE!=="supplier" && /Expired|Expiring|Missing/.test(st) && !S.done["rem-"+id];
+SCR.doc = function(id){ var d = D.docs.filter(function(x){ return x.id===id; })[0]; if (!d) return null; var st = docSt(d), canRem = ROLE!=="seller" && /Expired|Expiring|Missing/.test(st) && !S.done["rem-"+id];
   return '<section class="card"><div class="dh"><span class="av" aria-hidden="true">'+ic("doc")+'</span><div><h2>'+esc(d.n)+'</h2><p class="muted">'+esc(d.o)+'</p></div></div><dl class="dl" style="margin-top:14px"><div><dt>Status</dt><dd>'+stTag(st)+'</dd></div><div><dt>Date</dt><dd>'+esc(docDt(d))+'</dd></div><div style="grid-column:1/-1"><dt>Template</dt><dd>'+esc(d.tpl)+'</dd></div></dl></section>'+
     '<div class="btns col">'+(d.chk && !/Missing|Requested|Expired/.test(st) ? '<button type="button" class="btn pri" data-check="'+id+'">'+ic("spark","sm")+'Check against the template</button>' : '')+
       (canRem ? '<button type="button" class="btn'+(d.chk?'':' pri')+'" data-remind="'+id+'">'+ic("mail","sm")+(st==="Missing"?'Ask for it again':'Send a reminder')+'</button>' : '')+
-      (ROLE==="supplier" ? '<button type="button" class="btn" data-upload="'+id+'">'+ic("upload","sm")+'Upload a new version</button>' : '')+'</div>'+
+      (ROLE==="seller" ? '<button type="button" class="btn" data-upload="'+id+'">'+ic("upload","sm")+'Upload a new version</button>' : '')+'</div>'+
     (S.aiChk[id] && !S.reviewed[id] ? '<div class="banner blue"><span aria-hidden="true">'+ic("robot")+'</span><div><b>Checked by Document Validation Agent</b><p>Result: '+esc(CHK[d.chk].v)+' (draft).'+(S.done["chg-"+id]?' Change request sent.':'')+' Review it to make it count.</p><button type="button" class="btn sm" data-aireview="'+id+'">Review the result</button></div></div>' : '')+
     (S.held[id] ? '<div class="banner"><span aria-hidden="true">'+ic("robot")+'</span><div><b>Held back by Pre-submission Checker</b><p style="margin:0">Not sent to Everfresh Import LLC until the added sugars line is added.</p></div></div>' : '')+
     (S.reviewed[id] ? '<p class="note">Reviewed by you today. The result is in the audit log.</p>' : '')+'<p class="note">AI checks are drafts: a person reviews the result before it counts.</p>'; };
@@ -353,7 +353,7 @@ SCR.renew = function(){ return S.renewDone ? '<div class="banner blue"><div><b>�
   '<button type="button" class="btn pri full" data-renew>Submit renewal to FDA</button><p class="note">Registo prepares the renewal; you submit it. Agents never submit to FDA.</p>'; };
 
 /* ================= router ================= */
-var TITLES = {agents:"AI agents", prod:"Product", tasks:"My tasks", notifs:"Notifications", ships:"Shipments", ship:"Shipment", item:ROLE==="supplier"?"Buyer":"Supplier", client:"Client", updates:"Regulatory updates", update:"Update", req:"Request", doc:"Document", renew:"FDA renewal", market:"Agent Marketplace", agentlog:"Agent activity"};
+var TITLES = {agents:"AI agents", prod:"Product", tasks:"My tasks", notifs:"Notifications", ships:"Shipments", ship:"Shipment", item:ROLE==="seller"?"Buyer":"Seller", client:"Client", updates:"Regulatory updates", update:"Update", req:"Request", doc:"Document", renew:"FDA renewal", market:"Agent Marketplace", agentlog:"Agent activity"};
 var TABOF = {agents:"more", prod:"list", ship:"ships", item:"list", client:"list", req:"list", doc:"docs", tasks:"more", notifs:"home", updates:"more", update:"home", renew:"home", market:"more", agentlog:"more"};
 var HIST = [];
 function live(){ return document.getElementById("app")===app; }
@@ -382,12 +382,12 @@ function shut(){ var sh = $("#sheet"), sc = $("#scrim"); if (sh.hidden) return; 
 function shBody(html){ $("#sheet .shb").innerHTML = html; }
 
 function askSheet(q){ if (q!=null){ var a = D.ask[q]; S.chat.push(["me", a[0]], ["ai", a[1]]); }
-  sheet("Ask Registo AI", '<div class="chat" aria-live="polite">'+(S.chat.length ? S.chat.map(function(m){ return '<div class="msg '+m[0]+'">'+(m[0]==="me"?esc(m[1]):m[1]+'<small>Registo AI · check before you act</small>')+'</div>'; }).join("") : '<div class="msg ai">Hello '+esc(D.user)+'. Ask about your '+(ROLE==="supplier"?"buyers, documents or renewals":ROLE==="consultant"?"clients and regulatory changes":"suppliers, shipments or documents")+'.</div>')+'</div>'+
+  sheet("Ask Registo AI", '<div class="chat" aria-live="polite">'+(S.chat.length ? S.chat.map(function(m){ return '<div class="msg '+m[0]+'">'+(m[0]==="me"?esc(m[1]):m[1]+'<small>Registo AI · check before you act</small>')+'</div>'; }).join("") : '<div class="msg ai">Hello '+esc(D.user)+'. Ask about your '+(ROLE==="seller"?"buyers, documents or renewals":ROLE==="consultant"?"clients and regulatory changes":"sellers, shipments or documents")+'.</div>')+'</div>'+
     '<p class="lb" style="font-weight:700;font-size:13.5px;margin-bottom:0">Try asking</p><div class="btns col">'+D.ask.map(function(a, i){ return '<button type="button" class="btn sm" data-askq="'+i+'" style="justify-content:flex-start;text-align:left">'+esc(a[0])+'</button>'; }).join("")+'</div>'); }
 function placeSheet(){ if (ROLE==="consultant") return sheet("Choose a client", '<ul class="list">'+[{id:"", n:"All 3 clients"}].concat(D.items).map(function(c){ return '<li><button type="button" class="row" data-pickclient="'+c.id+'">'+'<span class="tx"><b>'+esc(c.n)+'</b></span>'+((S.client||"")===c.id?'<span class="tag blue">Selected</span>':'')+'</button></li>'; }).join("")+'</ul>');
   sheet("Choose a facility", '<ul class="list">'+D.places.map(function(p){ return '<li><button type="button" class="row" data-pickplace="'+esc(p)+'"><span class="tx"><b>'+esc(p)+'</b></span>'+(curPlace()===p?'<span class="tag blue">Selected</span>':'')+'</button></li>'; }).join("")+'</ul>'); }
 function composeSheet(to, subj){ sheet("New message", '<form data-sendmail><p class="note">To: '+esc(to)+'</p><div class="fld"><label for="cs">Subject</label><input type="text" id="cs" value="'+esc(subj||"")+'"></div><div class="fld" style="margin-top:12px"><label for="cb">Message</label><textarea id="cb"></textarea></div><p class="err" id="csE" hidden>Write a subject and a message.</p><button type="submit" class="btn pri full" style="margin-top:12px">Send</button></form>'); $("#sheet form").setAttribute("data-to", to); }
-function reqDocsSheet(id){ var it = D.items.filter(function(x){ return x.id===id; })[0], opts = ["GMP certificate","Allergen statement","HACCP plan","Certificate of analysis","FDA Food Facility Registration","Supplier questionnaire"];
+function reqDocsSheet(id){ var it = D.items.filter(function(x){ return x.id===id; })[0], opts = ["GMP certificate","Allergen statement","HACCP plan","Certificate of analysis","FDA Food Facility Registration","Seller questionnaire"];
   sheet("Request documents", '<form data-reqform="'+id+'"><p class="muted">From '+esc(it.n)+'. They get an email and can upload in Registo.</p><fieldset style="border:0;padding:0;margin:8px 0 0"><legend class="sr">Documents</legend>'+opts.map(function(o, i){ return '<label class="ck"><input type="checkbox" name="rd" value="'+esc(o)+'"'+(i<2?' checked':'')+'> '+esc(o)+'</label>'; }).join("")+'</fieldset>'+
     '<div class="fld"><label for="rdue">Needed by</label><select id="rdue"><option>In 7 days</option><option>In 14 days</option><option>In 30 days</option></select></div><p class="err" id="rdE" hidden>Choose at least one document.</p><button type="submit" class="btn pri full" style="margin-top:12px">Send request</button></form>'); }
 
@@ -403,7 +403,7 @@ function checkSheet(id){ var d = D.docs.filter(function(x){ return x.id===id; })
       '<ul class="checks">'+R.r.map(function(x){ return '<li class="'+x[0]+'"><span class="st" aria-hidden="true">'+{ok:"✓",warn:"!",fail:"✕"}[x[0]]+'</span><span><b>'+esc(x[1])+'<span class="sr"> '+{ok:"met",warn:"partly met",fail:"missing"}[x[0]]+'</span></b><small>'+esc(x[2])+'</small></span></li>'; }).join("")+'</ul>'+
       (R.fix ? '<div class="banner"><div><b>What to fix</b><p style="margin-bottom:0">'+esc(R.fix)+'</p></div></div>' : '')+
       '<form data-review="'+id+'"><label class="ck box"><input type="checkbox" id="rv"> I\'ve checked this result and agree with it</label><p class="err" id="rvE" hidden>Tick the box to mark it reviewed.</p><div class="btns col" style="margin-top:10px"><button type="submit" class="btn pri">Mark as reviewed</button>'+
-      (R.fix && ROLE!=="supplier" ? '<button type="button" class="btn" data-changereq="'+id+'">'+ic("mail","sm")+'Send a change request</button>' : '')+'</div></form><p class="note">AI result · Registo AI document check · the final decision is yours.</p>');
+      (R.fix && ROLE!=="seller" ? '<button type="button" class="btn" data-changereq="'+id+'">'+ic("mail","sm")+'Send a change request</button>' : '')+'</div></form><p class="note">AI result · Registo AI document check · the final decision is yours.</p>');
     $("#sh-h").textContent = "Result: "+R.v; $("#sh-h").focus({preventScroll:true}); }
 }
 /* upload: camera mock, then pick the type */
@@ -540,7 +540,7 @@ app.addEventListener("keydown", function(e){ if (e.key==="Escape" && !$("#sheet"
 (function(){ var a = agG(FIRST); (a.emails||[]).slice(0, 2).forEach(function(e, idx){ S.appr.push({k:"m"+(++S.seq), id:a.id, idx:idx, e:{to:e.to, co:e.co, mail:e.mail, sub:e.sub, body:e.body}, t:agS(FIRST).last, why:""}); });
   S.log.push(["07:00", a.n+": drafted 2 emails for your approval"]); })();
 if (MEM[ROLE]){ S = MEM[ROLE].S; D = MEM[ROLE].D; } else MEM[ROLE] = {S:S, D:D};
-function profileSheet(){ sheet("Switch profile", '<p class="muted">Use Registo as a buyer, a supplier or a consultant. Each profile keeps its own work while you switch.</p><ul class="list">'+PROFILES.map(function(x){ var cur = x[0]===ROLE;
+function profileSheet(){ sheet("Switch profile", '<p class="muted">Use Registo as a buyer, a seller or a consultant. Each profile keeps its own work while you switch.</p><ul class="list">'+PROFILES.map(function(x){ var cur = x[0]===ROLE;
     return '<li><button type="button" class="row" data-profile="'+x[0]+'"'+(cur?' aria-current="true"':'')+'><span class="av'+(cur?'':' grey')+'" aria-hidden="true">'+ini(x[3]+" "+x[2])+'</span><span class="tx"><b>'+x[1]+'</b><small>'+esc(x[3])+' · '+esc(x[2])+'</small></span>'+(cur?'<span class="tag blue">Current</span>':ic("chev","sm"))+'</button></li>'; }).join("")+'</ul>'); }
 app.addEventListener("click", function(e){ var t = e.target, el; if (!t.closest) return;
   if (t.closest("[data-profiles]")){ profileSheet(); return; }
@@ -560,7 +560,7 @@ function swap(role, announce){
     var w = nw.querySelector("[data-profiles]"); if (w) w.focus(); } }
 window.addEventListener("hashchange", function(){ if (ROUTER) ROUTER(); });
 /* the desktop notes beside the phone switch in place too */
-document.addEventListener("click", function(e){ var a = e.target.closest && e.target.closest(".about li a"); if (!a) return; var r = a.getAttribute("href").replace(".html", ""); if (!/^(buyer|supplier|consultant)$/.test(r)) return;
+document.addEventListener("click", function(e){ var a = e.target.closest && e.target.closest(".about li a"); if (!a) return; var r = a.getAttribute("href").replace(".html", ""); if (!/^(buyer|seller|consultant)$/.test(r)) return;
   e.preventDefault(); if (r!==document.documentElement.getAttribute("data-role")) swap(r, true); });
 boot(document.documentElement.getAttribute("data-role") || "buyer");
 })();
